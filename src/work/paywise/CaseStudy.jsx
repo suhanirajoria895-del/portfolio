@@ -234,10 +234,10 @@ function Header() {
 
       <dl className="rk-facts" data-reveal>
         {[
-          ["Role", "Product designer"],
+          ["Role", "Solo: research, UX and UI, prototype"],
           ["Type", "Personal project"],
           ["Platform", "Layer inside UPI apps, plus a companion app"],
-          ["Tools", "Figma (design), React (prototype)"],
+          ["Tools", "Figma"],
         ].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
 

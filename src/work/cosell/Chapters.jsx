@@ -297,7 +297,7 @@ export function DesignToCode() {
   return (
     <section id="code" className="cs-sec">
       <header className="cs-sec__head" data-reveal>
-        <p className="cs-kicker"><span>07</span> Figma to code</p>
+        <p className="cs-kicker"><span>08</span> Figma to code</p>
         <h2>From Figma to a working prototype</h2>
         <p className="cs-lede">I designed CoSell in Figma, then built the prototype myself, so each decision can be tried in a working interface.</p>
       </header>

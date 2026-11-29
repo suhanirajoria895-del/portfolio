@@ -284,7 +284,7 @@ export function Phones() {
     <div className="cs-phones" data-reveal>
       <div className="cs-phones__copy">
         <p className="cs-mono">Mobile</p>
-        <h3>The iOS app</h3>
+        <h3>The mobile app</h3>
         <p>Approve from the lock screen, ask Co in Hindi out loud, and get a short recap of the day at night.</p>
         <a className="cs-phones__try" href="/work/cosell/demo/index.html#/app" target="_blank" rel="noreferrer">
           Try the phone app ↗

@@ -111,7 +111,7 @@ function Lead({ k, title, children }) {
 /* ───────────────────────── 01 cover ───────────────────────── */
 
 const FACTS = [
-  ["Role", "UX research, product design"],
+  ["Role", "UX research, UX and UI design"],
   ["Team", "Group project"],
   ["Type", "Academic project"],
   ["Organisation", "MIT Institute of Design"],

@@ -35,7 +35,24 @@ Applying for the **Demandbase UX Intern** role (agentic "pipeline AI" B2B platfo
   cd ../cosell
   MSYS_NO_PATHCONV=1 VITE_HASH_ROUTER=1 npx vite build --base=/work/cosell/demo/ --outDir dist-portfolio --emptyOutDir
   ```
-  then replace `public/work/cosell/demo/` with `dist-portfolio/`. Demo URL: `/work/cosell/demo/index.html#/login`.
+  then replace `public/work/cosell/demo/` with `dist-portfolio/`. Demo URL: `/work/cosell/demo/index.html#/login`. Before copying, delete unused images from `dist-portfolio/scene/` (keep only `hero-*.webp` and `co-flat.webp`).
+- Capture with headless Edge from the dev server (`localhost:5180`) at `--window-size=1440,900 --force-device-scale-factor=2 --force-prefers-reduced-motion --virtual-time-budget=8000`. Without reduced motion the count-up numbers show 0. Phone screens: `/app?s=today|why|voice|recap|lock` at 1440x1000, crop the screen box `(687,95)-(1075,927)` × 2.
+- Home adapts to three illustrative sellers (`src/data/businesses.ts`, `src/state/business.tsx`): Meera (handloom, Jaipur), Vikram (40s, brass decor, Moradabad; opens in Hindi with larger text) and Kabir (Gen Z streetwear drops, Bengaluru). The shop name in the top bar is the switcher; `?shop=handloom|decor|streetwear` opens one directly. Each seller has a natural product-photo banner (no people), stats, approvals, activity, Co's memory and "Next from Co". Layout, type and the indigo base never change.
+- Phone screens use the same tokens as the web (light canvas with soft washes, navy text and buttons, indigo tab bar). No hardcoded hex colours; use `src/theme.css` tokens.
+- Co is the product, not a character: Co's icon (`CoMark`) is the CoSell logo plus a state badge (pink dot = needs you, green tick = done). Suhani rejected every mascot (headphones orb, cute faces, 3D glass, tag character, sparkle). In storyboards Co appears only on her phone (screen glow, notification, buttons), never floating in the room.
+
+## Case study visual reference (Paywise, SteadyTrack, Envoy and any new project)
+
+Follow the visual approach of batchmate Savni Borde's portfolio (`C:\Users\suhan\Downloads\Savni Borde - Portfolio '26.pdf`; page renders in the scratchpad `savni/`). CoSell has been redone this way; do the same for Paywise, SteadyTrack and the fourth project, Envoy.
+
+- Each project gets its own brand world: mark, palette, type and a poster-style cover.
+- One idea per block, short headlines, image-led layouts, little text.
+- Problem framing up front: a 4-panel storyboard of the user's day before the product, then a framing block (Who / What gets in the way / Why tools don't fix it / How might we / design goals marked as targets, not results). Mirror it with an "after" storyboard in the solution.
+- Storyboards and people are semi-realistic comic illustrations (clean dark-brown linework, 2–3 tone cel shading, flat pastel backgrounds), generated in ChatGPT, with the same character kept across panels. Label personas and scenarios as illustrative.
+- Process artefacts (journeys, blueprints, competitor tables) are styled in the project's own palette, not plain tables.
+- Show phones and screens from the live prototype; add feature close-ups cropped from real captures.
+- Borrow principles only: never copy Savni's layouts, stamp-frame storyboards, mascots, wordmarks, images or text.
+- CoSell's new pieces live in `src/work/cosell/V2.jsx` + `v2.css` (assets in `public/work/cosell/v2/`); reuse that structure for the other projects.
 
 ## Style and wording rules (from Suhani)
 

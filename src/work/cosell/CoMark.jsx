@@ -1,5 +1,6 @@
 
 
+/** Co is the product: the CoSell logo with a state badge. */
 export function CoMark({ state = "idle", size = 48 }) {
   const badge = Math.max(6, size * 0.32);
   return (

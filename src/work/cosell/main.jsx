@@ -8,6 +8,7 @@ import CaseStudy from "./CaseStudy.jsx";
 import "./cs.css";
 import "./story.css";
 import "./extras.css";
+import "./v2.css";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "../../font.css";
 

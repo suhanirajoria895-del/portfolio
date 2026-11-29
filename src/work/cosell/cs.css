@@ -948,7 +948,7 @@ body {
 .cs-head h1 { font-size: clamp(36px, 4.4vw, 58px); }
 .cs-head .cs-lede { max-width: 480px; }
 .cs-head .cs-meta { grid-template-columns: repeat(3, auto); justify-content: start; gap: 28px; margin-top: 32px; }
-.cs-hero { position: relative; grid-row: 1; grid-column: 2; padding: 4% 0 10% 6%; }
+.cs-hero { position: relative; grid-row: 1; grid-column: 2; padding: 2% 0 8% 4%; }
 .cs-hero__web { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(20, 20, 43, 0.06), 0 40px 80px -30px rgba(60, 40, 160, 0.45); transform: perspective(1600px) rotateY(-9deg) rotateX(3deg); transform-origin: left center; }
 .cs-hero__web .bar { display: flex; gap: 6px; padding: 10px 12px; background: #f3f2fa; }
 .cs-hero__web .bar i { width: 9px; height: 9px; border-radius: 50%; background: #d9d6ea; }
@@ -1252,7 +1252,7 @@ body {
 .cs-glance b { flex: none; font-size: 34px; font-weight: 600; letter-spacing: -0.04em; color: var(--accent); }
 .cs-glance span { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .cs-glance li.mid span { color: #d6d5ea; font-size: 15px; }
-@media (max-width: 860px) { .cs-glance { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .cs-glance { grid-template-columns: 1fr; } .cs-glance li { min-width: 0; } .cs-glance li > span { min-width: 0; overflow-wrap: anywhere; } .cs-glance li.mid b { font-size: 24px; } }
 
 /* ───────── persona card ───────── */
 .pc { border-radius: 28px; overflow: hidden; background: #fff; border: 1px solid var(--line); }

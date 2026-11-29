@@ -6,6 +6,7 @@ import DesignSystem from "./DesignSystem.jsx";
 import { AiKinds, CanWont, CoStates, SaidNo, EdgeScreens, Phones, IPhone, NextProject } from "./Extras.jsx";
 import { ConsideredChosen, SeverityLegend, PriceIteration, ActsOrAsks, AskCo, DesignToCode } from "./Chapters.jsx";
 import { useActiveId, useAmbientMotion, useRevealAll } from "./hooks.js";
+import { Storyboard, Framing, Sellers, NewOnHome, Brand } from "./V2.jsx";
 import { Methods, InfoArch, Skim, Deep } from "../shared/Research.jsx";
 
 const A = "/work/cosell/"; // asset base
@@ -18,6 +19,7 @@ const SECTIONS = [
   ["synthesis", "How Co works"],
   ["design", "Design"],
   ["solution", "Solution"],
+  ["sellers", "Every seller"],
   ["code", "Figma to code"],
   ["reflection", "Reflection"],
 ]
@@ -39,7 +41,7 @@ export default function CaseStudy() {
           ["Problem", "Sellers repeat the same jobs on every marketplace, and costly mistakes slip through.", "#problem"],
           ["Insight", "They have the data. They lack time to watch it, and trust to let software touch prices.", "#research"],
           ["Key decision", "Co asks before it acts, shows its reasons, and everything can be undone.", "#synthesis"],
-          ["Result", "A ranked list of decisions instead of three dashboards. Not yet tested with sellers.", "#solution"],
+          ["Result", "A ranked list of decisions instead of three dashboards, shaped around each seller. Not yet tested with sellers.", "#solution"],
         ]} />
         <Problem />
         <Research />
@@ -66,6 +68,15 @@ export default function CaseStudy() {
           <Iterations />
         </Sec>
         <Solution />
+        <Sec
+          id="sellers"
+          n="07"
+          kicker="Every seller"
+          title="One CoSell, shaped around three different sellers"
+          lede="A handloom seller, a brass craftsman in his forties and a streetwear drop brand need different things from the same agent. The structure stays; the content, imagery and defaults change."
+        >
+          <Sellers />
+        </Sec>
         <DesignToCode />
         <Reflection />
         <NextProject />
@@ -175,21 +186,14 @@ function Header() {
           <img src={`${A}home.webp`} alt="" width="2880" height="1800" />
         </div>
         <IPhone className="cs-hero__ip" src={`${A}ios/m-today.webp`} alt="" />
-        <div className="cs-hero__chip">
-          <CoMark state="needsYou" size={22} />
-          <span>
-            <b>3 things need you</b>
-            12 handled overnight
-          </span>
-        </div>
       </div>
 
       <dl className="cs-facts cs-facts--row">
         {[
-          ["Role", "Product designer"],
+          ["Role", "Solo: research, UX and UI, prototype"],
           ["Type", "Personal project"],
-          ["Platform", "Web app and iOS app"],
-          ["Tools", "Figma"],
+          ["Platform", "Web app and mobile app"],
+          ["Tools", "Figma, AI tools"],
         ].map(([k, v]) => (
           <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
         ))}
@@ -220,6 +224,7 @@ function Problem() {
       title="Three marketplaces, every job done three times"
       lede="Each marketplace has its own dashboard, fees and return rules. Sellers repeat the same jobs on each one, and errors go unnoticed."
     >
+      <Storyboard which="before" />
       <ol className="cs-chain" data-reveal>
         {[
           ["What's different", "Three rule books", "Labels, return windows and fees change from one marketplace to the next."],
@@ -234,6 +239,7 @@ function Problem() {
         ))}
       </ol>
       <Statement />
+      <Framing />
     </Sec>
   );
 }
@@ -864,162 +870,133 @@ function Wire({ lines = 3 }) {
 /* Grey blocks laid out in % so they sit exactly over the real screenshot. [x0, y0, x1, y1, kind] on a 2000×1250 grid. */
 const WIRES = {
   home: [
-    [33, 33, 155, 1215, "side"],
-    [62, 72, 128, 138, "logo"],
-    [80, 212, 110, 242, "icon"],
-    [80, 296, 110, 326, "icon"],
-    [80, 380, 110, 410, "icon"],
-    [80, 462, 110, 492, "icon"],
-    [80, 546, 110, 576, "icon"],
-    [80, 1130, 110, 1160, "icon"],
-    [975, 75, 1445, 135, "pill"],
-    [1000, 95, 1030, 115, "circle"],
-    [1045, 98, 1220, 113, "line"],
-    [1470, 78, 1590, 132, "pill"],
-    [1478, 83, 1528, 127, "circle dark"],
-    [1612, 78, 1670, 132, "circle"],
-    [1695, 80, 1745, 130, "circle img"],
-    [1758, 86, 1820, 102, "line dark"],
-    [1758, 112, 1905, 127, "line"],
-    [200, 96, 600, 116, "line"],
-    [200, 190, 670, 235, "head"],
-    [208, 260, 222, 274, "circle dark"],
-    [245, 258, 670, 276, "line"],
-    [202, 315, 555, 555, "card"],
-    [235, 350, 277, 392, "icon tint"],
-    [292, 362, 415, 380, "line"],
-    [235, 420, 370, 455, "head"],
-    [235, 476, 425, 492, "line"],
-    [592, 315, 945, 555, "card"],
-    [625, 350, 667, 392, "icon tint"],
-    [682, 362, 805, 380, "line"],
-    [625, 420, 760, 455, "head"],
-    [625, 476, 815, 492, "line"],
-    [982, 315, 1335, 555, "card"],
-    [1015, 350, 1057, 392, "icon tint"],
-    [1072, 362, 1195, 380, "line"],
-    [1015, 420, 1150, 455, "head"],
-    [1015, 476, 1205, 492, "line"],
-    [410, 415, 530, 455, "spark"],
-    [1370, 178, 1922, 555, "card dark"],
-    [1405, 215, 1535, 232, "line light"],
-    [1405, 255, 1712, 290, "head light"],
-    [1405, 300, 1600, 333, "head light"],
-    [1405, 352, 1720, 368, "line light"],
-    [1405, 468, 1643, 520, "pill light"],
-    [1805, 210, 1890, 295, "ring"],
-    [1690, 370, 1905, 535, "img light"],
-    [202, 590, 1336, 1096, "card"],
-    [235, 628, 480, 656, "head"],
-    [497, 628, 530, 656, "chip tint"],
-    [235, 668, 730, 688, "line"],
-    [235, 735, 297, 795, "img"],
-    [318, 755, 830, 775, "line dark"],
-    [928, 747, 1022, 783, "chip"],
-    [1045, 747, 1178, 783, "chip tint"],
-    [1200, 743, 1302, 787, "chip tint"],
-    [235, 835, 297, 895, "img"],
-    [318, 855, 830, 875, "line dark"],
-    [928, 847, 1022, 883, "chip"],
-    [1045, 847, 1178, 883, "chip tint"],
-    [1200, 843, 1302, 887, "chip tint"],
-    [235, 935, 297, 995, "img"],
-    [318, 955, 830, 975, "line dark"],
-    [928, 947, 1022, 983, "chip"],
-    [1045, 947, 1178, 983, "chip tint"],
-    [1200, 943, 1302, 987, "chip tint"],
-    [235, 1040, 430, 1058, "line accent"],
-    [1372, 590, 1920, 1096, "card"],
-    [1405, 628, 1555, 656, "head"],
-    [1758, 630, 1887, 652, "chip tint"],
-    [1405, 668, 1683, 688, "line"],
-    [1405, 717, 1427, 739, "circle"],
-    [1447, 717, 1770, 735, "line dark"],
-    [1447, 747, 1590, 763, "line"],
-    [1405, 800, 1427, 822, "circle"],
-    [1447, 800, 1770, 818, "line dark"],
-    [1447, 830, 1590, 846, "line"],
-    [1405, 884, 1427, 906, "circle"],
-    [1447, 884, 1770, 902, "line dark"],
-    [1447, 914, 1590, 930, "line"],
-    [1405, 995, 1427, 1017, "circle"],
-    [1447, 995, 1770, 1013, "line dark"],
-    [1447, 1025, 1590, 1041, "line"],
+    [34,  34,  157,  1216,  "side"],
+    [62,  73,  129,  140,  "logo"],
+    [80,  214,  111,  244,  "icon"],
+    [80,  297,  111,  328,  "icon"],
+    [80,  380,  111,  411,  "icon"],
+    [80,  464,  111,  494,  "icon"],
+    [80,  547,  111,  578,  "icon"],
+    [80,  1128,  111,  1159,  "icon"],
+    [619,  76,  1369,  137,  "pill"],
+    [1315,  84,  1360,  129,  "circle"],
+    [1392,  82,  1451,  132,  "circle"],
+    [1451,  82,  1509,  132,  "circle"],
+    [1532,  76,  1594,  137,  "circle"],
+    [1610,  76,  1671,  137,  "circle"],
+    [201,  193,  1323,  559,  "card"],
+    [1356,  193,  1900,  559,  "card dark"],
+    [201,  607,  553,  826,  "card"],
+    [586,  607,  938,  826,  "card"],
+    [971,  607,  1323,  826,  "card"],
+    [1356,  593,  1900,  1250,  "card"],
+    [201,  846,  1323,  1103,  "card"],
+    [201,  1137,  1323,  1250,  "card"],
+    [207,  94,  367,  118,  "line"],
+    [407,  94,  470,  118,  "line"],
+    [1325,  94,  1350,  119,  "img"],
+    [1688,  75,  1921,  139,  "pill"],
+    [753,  194,  1321,  558,  "img"],
+    [236,  277,  706,  333,  "head"],
+    [236,  351,  662,  377,  "line"],
+    [236,  411,  686,  474,  "pill"],
+    [1389,  226,  1523,  249,  "line light"],
+    [1389,  311,  1698,  399,  "head light"],
+    [1736,  418,  1859,  439,  "line light"],
+    [1389,  471,  1630,  526,  "pill light"],
+    [294,  651,  416,  675,  "line"],
+    [236,  709,  277,  751,  "head"],
+    [236,  763,  425,  788,  "line"],
+    [679,  651,  810,  675,  "line"],
+    [620,  763,  745,  787,  "line"],
+    [1064,  651,  1216,  675,  "line"],
+    [1005,  763,  1207,  787,  "line"],
+    [1390,  627,  1446,  683,  "img"],
+    [1390,  691,  1539,  722,  "line"],
+    [1390,  728,  1668,  753,  "line"],
+    [1733,  688,  1766,  722,  "img"],
+    [1777,  693,  1866,  716,  "line"],
+    [1413,  840,  1448,  859,  "line"],
+    [1610,  840,  1646,  859,  "line"],
+    [1808,  840,  1843,  859,  "line"],
+    [1432,  892,  1753,  917,  "line"],
+    [1432,  922,  1500,  945,  "line"],
+    [1432,  976,  1687,  1000,  "line"],
+    [1432,  1005,  1500,  1028,  "line"],
+    [1432,  1059,  1782,  1111,  "line"],
+    [1432,  1116,  1500,  1139,  "line"],
+    [1432,  1170,  1755,  1194,  "line"],
+    [1432,  1199,  1500,  1223,  "line"],
+    [249,  913,  337,  936,  "line"],
+    [395,  913,  630,  936,  "line"],
+    [669,  913,  795,  936,  "line"],
+    [236,  959,  705,  1008,  "head"],
+    [236,  1015,  969,  1040,  "line"],
+    [1199,  906,  1260,  963,  "line"],
+    [1124,  1013,  1288,  1069,  "btn dark"],
+    [236,  1173,  534,  1206,  "line"],
+    [236,  1211,  777,  1236,  "line"],
+    [1728,  268,  1867,  407,  "ring"],
+    [1390,  777,  1866,  827,  "chip tint"],
   ],
   approval: [
-    [33, 33, 155, 1215, "side"],
-    [62, 72, 128, 138, "logo"],
-    [80, 212, 110, 242, "icon"],
-    [80, 296, 110, 326, "icon"],
-    [80, 380, 110, 410, "icon"],
-    [80, 462, 110, 492, "icon"],
-    [80, 546, 110, 576, "icon"],
-    [80, 1130, 110, 1160, "icon"],
-    [975, 75, 1445, 135, "pill"],
-    [1000, 95, 1030, 115, "circle"],
-    [1045, 98, 1220, 113, "line"],
-    [1470, 78, 1590, 132, "pill"],
-    [1478, 83, 1528, 127, "circle dark"],
-    [1612, 78, 1670, 132, "circle"],
-    [1695, 80, 1745, 130, "circle img"],
-    [1758, 86, 1820, 102, "line dark"],
-    [1758, 112, 1905, 127, "line"],
-    [200, 75, 260, 135, "circle"],
-    [278, 96, 560, 116, "line"],
-    [200, 185, 1155, 232, "head"],
-    [1178, 190, 1270, 222, "chip"],
-    [1282, 190, 1468, 222, "chip tint"],
-    [1642, 205, 1922, 221, "line"],
-    [202, 268, 1336, 698, "card"],
-    [246, 316, 506, 333, "line"],
-    [983, 316, 1290, 333, "line dark"],
-    [246, 365, 368, 487, "img"],
-    [400, 418, 497, 438, "line strike"],
-    [527, 400, 580, 452, "circle tint"],
-    [612, 395, 793, 460, "head big"],
-    [823, 410, 953, 442, "chip tint"],
-    [246, 553, 757, 653, "sub"],
-    [274, 575, 375, 592, "line"],
-    [274, 605, 415, 628, "head"],
-    [781, 553, 1290, 653, "sub"],
-    [808, 575, 950, 592, "line"],
-    [808, 605, 1125, 628, "head"],
-    [1372, 268, 1922, 698, "card"],
-    [1405, 305, 1636, 335, "head"],
-    [1745, 302, 1887, 334, "chip tint"],
-    [1405, 346, 1553, 364, "line"],
-    [1405, 409, 1445, 449, "circle tint"],
-    [1461, 409, 1667, 429, "line dark"],
-    [1461, 436, 1600, 452, "line"],
-    [1405, 487, 1445, 527, "circle tint"],
-    [1461, 487, 1667, 507, "line dark"],
-    [1461, 514, 1600, 530, "line"],
-    [1405, 565, 1445, 605, "circle tint"],
-    [1461, 565, 1667, 585, "line dark"],
-    [1461, 592, 1600, 608, "line"],
-    [1405, 645, 1563, 663, "line accent"],
-    [202, 735, 1336, 1072, "card"],
-    [248, 787, 541, 812, "head"],
-    [246, 845, 296, 893, "icon tint"],
-    [313, 860, 645, 878, "line dark"],
-    [246, 911, 296, 959, "icon tint"],
-    [313, 926, 645, 944, "line dark"],
-    [246, 978, 296, 1026, "icon tint"],
-    [313, 993, 645, 1011, "line dark"],
-    [874, 783, 1185, 800, "line"],
-    [874, 840, 1290, 970, "chart"],
-    [874, 980, 950, 995, "line"],
-    [1236, 980, 1280, 995, "line"],
-    [1372, 735, 1922, 1072, "card"],
-    [1405, 773, 1643, 800, "head"],
-    [1405, 815, 1865, 833, "line"],
-    [1405, 843, 1517, 861, "line"],
-    [1405, 893, 1553, 960, "btn dark"],
-    [1571, 893, 1725, 960, "btn"],
-    [1815, 918, 1876, 936, "line bad"],
-    [1405, 990, 1750, 1008, "line dark"],
-    [1405, 1017, 1647, 1033, "line"],
-    [1826, 995, 1887, 1028, "pill"],
+    [34,  34,  157,  1216,  "side"],
+    [62,  73,  129,  140,  "logo"],
+    [80,  214,  111,  244,  "icon"],
+    [80,  297,  111,  328,  "icon"],
+    [80,  380,  111,  411,  "icon"],
+    [80,  464,  111,  494,  "icon"],
+    [80,  547,  111,  578,  "icon"],
+    [80,  1128,  111,  1159,  "icon"],
+    [619,  76,  1369,  137,  "pill"],
+    [201,  76,  262,  137,  "circle"],
+    [1315,  84,  1360,  129,  "circle"],
+    [1392,  82,  1451,  132,  "circle"],
+    [1451,  82,  1509,  132,  "circle"],
+    [1532,  76,  1594,  137,  "circle"],
+    [1610,  76,  1671,  137,  "circle"],
+    [201,  318,  1337,  798,  "card"],
+    [1370,  318,  1921,  798,  "card"],
+    [201,  831,  1337,  1169,  "card"],
+    [1370,  831,  1921,  1169,  "card"],
+    [279,  94,  550,  118,  "line"],
+    [1325,  94,  1350,  119,  "img"],
+    [1688,  75,  1921,  139,  "pill"],
+    [215,  183,  824,  206,  "line"],
+    [201,  228,  1298,  284,  "head"],
+    [1601,  251,  1921,  276,  "line"],
+    [247,  363,  389,  387,  "line"],
+    [983,  363,  1291,  387,  "line"],
+    [247,  416,  347,  516,  "img"],
+    [374,  416,  945,  475,  "head"],
+    [374,  482,  890,  506,  "line"],
+    [274,  564,  847,  589,  "line"],
+    [274,  669,  376,  692,  "line"],
+    [274,  699,  417,  730,  "line"],
+    [808,  669,  952,  692,  "line"],
+    [808,  699,  1126,  730,  "line"],
+    [1404,  354,  1636,  386,  "line"],
+    [1404,  392,  1553,  417,  "line"],
+    [1759,  356,  1873,  380,  "line"],
+    [1460,  455,  1667,  479,  "line"],
+    [1460,  481,  1569,  505,  "line"],
+    [1460,  533,  1687,  557,  "line"],
+    [1460,  560,  1643,  583,  "line"],
+    [1460,  611,  1724,  635,  "line"],
+    [1460,  638,  1550,  661,  "line"],
+    [1404,  738,  1563,  762,  "line"],
+    [247,  879,  593,  910,  "line"],
+    [313,  953,  636,  977,  "line"],
+    [313,  1019,  592,  1044,  "line"],
+    [313,  1086,  709,  1111,  "line"],
+    [874,  877,  1185,  900,  "line"],
+    [874,  913,  1291,  1096,  "chart"],
+    [1404,  868,  1642,  899,  "line"],
+    [1404,  908,  1878,  961,  "line"],
+    [1404,  991,  1553,  1057,  "btn dark"],
+    [1569,  991,  1725,  1057,  "pill"],
+    [1404,  1083,  1750,  1108,  "line"],
+    [1404,  1110,  1647,  1133,  "line"],
   ],
 };
 
@@ -1306,11 +1283,19 @@ function Screen({ s }) {
 function Solution() {
   return (
     <Sec id="solution" n="06" kicker="Solution" title="Final designs">
+      <Storyboard which="after" />
       <ScreenViewer />
+      <Part title="What's new on home" lede="Six additions from the latest round, each built and working in the prototype.">
+        <NewOnHome />
+      </Part>
 
       <Phones />
 
       <Deep title="Edge cases" hint="When Co is wrong, offline or unsure"><EdgeScreens /></Deep>
+
+      <Part title="Brand">
+        <Brand />
+      </Part>
 
       <DesignSystem />
     </Sec>
@@ -1384,7 +1369,7 @@ function Iterations() {
 
 function Reflection() {
   return (
-    <Sec id="reflection" n="08" kicker="Reflection" title="What I learned, and what's next">
+    <Sec id="reflection" n="09" kicker="Reflection" title="What I learned, and what's next">
       <div className="cs-valid" data-reveal>
         <span className="tag">Not tested yet</span>
         <h3>I haven't tested CoSell with sellers.</h3>
