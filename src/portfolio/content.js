@@ -38,7 +38,7 @@ export const work = [
     href: "/work/cosell/",
     demo: "/work/cosell/demo/index.html#/login",
     tools: "Figma, AI tools",
-    film: { src: "/work/cosell/card.mp4", poster: "/work/cosell/card-poster.webp", ratio: "5 / 2", alt: "Short film of the CoSell prototype: a clock runs overnight while Co's activity stacks up, the morning dashboard shows what needs the seller, she approves a price change, and three different sellers' dashboards appear side by side." },
+    film: { src: "/work/cosell/card.mp4", poster: "/work/cosell/card-poster.webp", ratio: "5 / 2", alt: "Short film of the CoSell prototype: a lock-screen notification from Co arrives overnight, the phone shows why Co recommends a price change, the seller approves it on the web app, and dashboards for three kinds of shop appear." },
   },
   {
     title: "The right pause before money leaves",
