@@ -17,7 +17,7 @@ const FPS = 30;
 const DPR = Number(process.env.DPR || 1.5); // shoot larger than the output, then scale down for clean edges
 // Every film is 5:2. Stages keep their key content in the middle band and are cropped to it.
 const STAGES = {
-  cosell: { w: 1600, h: 800, out: [1600, 640], poster: 10.9 },
+  cosell: { w: 1600, h: 800, out: [1600, 640], poster: 12.2 },
   paywise: { w: 1280, h: 800, out: [1280, 512], poster: 9.2 },
   steadytrack: { w: 1280, h: 800, out: [1280, 512], poster: 6.4 },
 };

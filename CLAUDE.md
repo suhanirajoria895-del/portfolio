@@ -23,7 +23,7 @@ Applying for the **Demandbase UX Intern** role (agentic "pipeline AI" B2B platfo
   - `CosellCover.jsx` — HTML/CSS editorial cover (laptop with real `approval.webp`, phone with real `m-morning.webp`), scales via container units.
   - `PaywiseCover.jsx` — photo (`public/work/paywise/cover-photo.webp`) with the live Paywise pause screen mapped onto the phone via `matrix3d` (`stage.js` → `quadMatrix`, `useStageFit`), thumb redrawn on top.
   - `SteadyTrackCover.jsx` — sage editorial cover using the glove flat-lay render (`public/work/steadytrack/renders/flatlay.jpg`) with the live `SessionScreen` mapped onto the phone.
-- `tools/card-videos/` — the stages and frame-exact recorder for the card films (`public/work/<project>/card.mp4` + `card-poster.webp`). See its README; re-record after UI changes. Not part of the site build.
+- `tools/card-videos/` — the stages and frame-exact recorder for the card films (`public/work/<project>/card.mp4` + `card-poster.webp`). See its README; re-record after UI changes. Not part of the site build. Each film has its own style: Paywise and SteadyTrack use big kinetic headlines and zooms; CoSell (Suhani asked for a different style) uses a night clock with Co's real overnight activity as notifications, a sunrise wipe to the live dashboard, lower-third captions, a three-seller mosaic and a white logo end card.
 - Case studies: `src/work/cosell/`, `src/work/paywise/`, `src/work/steadytrack/` (each has its own CSS; CoSell also `Story.jsx`, `Chapters.jsx`, `story.css`, `DesignSystem.jsx`).
 
 ## CoSell prototype (separate repo)
