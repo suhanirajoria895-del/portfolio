@@ -7,6 +7,7 @@ import {
 import { useActiveId, useRevealAll } from "../cosell/hooks.js";
 import { Device, PwMark, SignalPhone } from "./demo/screens.jsx";
 import { CanWont, EdgePlayer, SaidNo, Scope, SignalSources, TheBet } from "./Extras.jsx";
+import { Poster, Storyboard, Framing, AgainstScript, Brand } from "./V2.jsx";
 import { Methods, InfoArch, Skim, Deep } from "../shared/Research.jsx";
 
 const P = "/work/paywise/";
@@ -214,24 +215,9 @@ function Chips({ active }) {
 
 function Header() {
   return (
-    <header className="rk-head">
-      <div className="rk-head__copy" data-reveal>
-        <p className="rk-mono">Case study 02 · Product design · Self-initiated</p>
-        <h1>Paywise: a <em>10-second pause</em> for UPI payments that look like scams</h1>
-        <p className="rk-lede">
-          Normal payments don't change. Risky ones pause, show why, and offer a call to someone you trust.
-        </p>
-        <a className="rk-btn" href={DEMO} target="_blank" rel="noreferrer">Try the prototype <ArrowRight size={16} /></a>
-      </div>
-
-      <div className="rk-hero" aria-hidden="true" inert>
-        <div className="rk-hero__glow" />
-        <LivePhone screen="home" scale={0.58} className="rk-hero__a" />
-        <LivePhone screen="risk" scale={0.58} className="rk-hero__b" />
-        <div className="rk-chip rk-chip--a"><span className="i i--amber"><Clock size={16} /></span><span><b>10 seconds</b>only when it looks wrong</span></div>
-        <div className="rk-chip rk-chip--b"><span className="i"><ShieldCheck size={16} /></span><span><b>Protected by Paywise</b>inside the app you already use</span></div>
-      </div>
-
+    <>
+    <Poster />
+    <header className="rk-head rk-head--v2">
       <dl className="rk-facts" data-reveal>
         {[
           ["Role", "Solo: research, UX and UI, prototype"],
@@ -247,6 +233,7 @@ function Header() {
         <li><b>1 hour</b><span>the “golden hour”, when reporting fast helps police act<a href={GOLDEN} target="_blank" rel="noreferrer">Advisory ↗</a></span></li>
       </ul>
     </header>
+    </>
   );
 }
 
@@ -274,6 +261,12 @@ function Problem() {
           <div className="rk-stat__bar"><i /></div>
         </a>
       </div>
+
+      <Part title="One afternoon, before Paywise" lede="How a digital-arrest scam reaches the payment, drawn from the script in the research.">
+        <Storyboard which="before" />
+      </Part>
+
+      <Framing />
 
       <Scope />
 
@@ -581,11 +574,7 @@ function Insights() {
 function Synthesis() {
   return (
     <Sec id="synthesis" n="04" kicker="Synthesis" title="Add friction only to risky payments">
-      <blockquote className="rk-hmw" data-reveal>
-        <span className="rk-mono">How might we</span>
-        help people stop and think at the exact moment a scam pushes them to pay, <em>without slowing down</em> the
-        thousands of normal payments they make?
-      </blockquote>
+      <AgainstScript />
 
       <Part title="Where AI fits" lede="AI does two things here: it detects signals and explains them. Turn signals on and off to see how the pause screen changes. One weak signal doesn't trigger a pause. The weights and threshold are my starting assumptions, not tested values.">
         <SignalMeter />
@@ -736,10 +725,16 @@ function Solution() {
   return (
     <Sec id="solution" n="06" kicker="Solution" title="A layer, not another app"
       lede="A new app would ask people to change how they pay, so Paywise sits inside the UPI apps they already use. I designed it as a shared standard that NPCI could ask apps to adopt. On a normal day, it isn't visible.">
+      <Part title="The same afternoon, with Paywise">
+        <Storyboard which="after" />
+      </Part>
       <Stack />
       <Showcase />
       <Walkthrough />
       <Deep title="Edge cases" hint="Repeat transfers, false alarms, no trusted contact"><EdgePlayer /></Deep>
+      <Part title="Brand" lede="A calm, official-feeling layer. Amber appears only when Paywise pauses a payment.">
+        <Brand />
+      </Part>
       <div className="rk-try" data-reveal>
         <div><h3>Click through it yourself</h3><p>Seven screens, all interactive. Start a risky payment, cancel it, call Rohan, or walk the first hour.</p></div>
         <a className="rk-btn rk-btn--light" href={DEMO} target="_blank" rel="noreferrer"><MousePointerClick size={16} /> Open the prototype</a>

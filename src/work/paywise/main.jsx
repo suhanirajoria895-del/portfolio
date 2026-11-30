@@ -5,6 +5,7 @@ import "./rk.css";
 import "./bands.css";
 import "./demo/app.css";
 import "./extras.css";
+import "./v2.css";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "../../font.css";
 

@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { useActiveId, useRevealAll } from "../cosell/hooks.js";
 import AppScreens, { SessionScreen } from "./AppScreens.jsx";
+import * as V2 from "./V2.jsx";
 
 const A = "/work/steadytrack/";
 const RENDER = `${A}renders/`;
@@ -53,12 +54,12 @@ export default function CaseStudy() {
       </nav>
       <main className="st">
         <Cover />
-        <Scene id="problem" n="02" label="The problem"><Problem /><Condition /></Scene>
+        <Scene id="problem" n="02" label="The problem"><Problem /><Before /><FramingBlock /><Condition /></Scene>
         <Scene id="research" n="03" label="Research"><Research /><Desk /><Stakeholders /><Models /></Scene>
         <Scene id="insights" n="04" label="Insights"><Heard /><Synth /><Person /></Scene>
         <Scene id="define" n="05" label="Define"><Areas /><Root /><Principles /></Scene>
-        <Scene id="design" n="06" label="Design decisions"><Ideas /><Decisions /><Glove /></Scene>
-        <Scene id="experience" n="07" label="The experience"><Wear /><Session /><AppBlock /><Challenges /></Scene>
+        <Scene id="design" n="06" label="Design decisions"><Ideas /><Decisions /><AdaptiveBlock /><Glove /></Scene>
+        <Scene id="experience" n="07" label="The experience"><After /><Wear /><Session /><AppBlock /><BrandBlock /><Challenges /></Scene>
         <Scene id="reflect" n="08" label="Reflection"><Reflect /></Scene>
       </main>
     </div>
@@ -746,6 +747,33 @@ function AppBlock() {
         Redesigned with what we learned: big targets, plain words, and the beat on screen and on the hand at the same time.
       </Lead>
       <AppScreens />
+    </Block>
+  );
+}
+
+/* ───────────────────────── second pass (V2.jsx) ───────────────────────── */
+
+function Before() {
+  return <Block><V2.Storyboard which="before" /></Block>;
+}
+
+function FramingBlock() {
+  return <Block><V2.Framing /></Block>;
+}
+
+function AdaptiveBlock() {
+  return <Block className="tint"><V2.Adaptive /></Block>;
+}
+
+function After() {
+  return <Block><V2.Storyboard which="after" /></Block>;
+}
+
+function BrandBlock() {
+  return (
+    <Block>
+      <Lead k="Brand" title={<>Sportswear outside, <span>calm inside</span></>}>Navy and sage keep it calm. Amber appears only when it's time to move.</Lead>
+      <div style={{ marginTop: 28 }}><V2.Brand /></div>
     </Block>
   );
 }

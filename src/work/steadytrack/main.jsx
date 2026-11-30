@@ -6,6 +6,7 @@ import "@fontsource/poppins/600.css";
 import CaseStudy from "./CaseStudy.jsx";
 import "./st.css";
 import "./apps.css";
+import "./v2.css";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "../../font.css";
 
