@@ -41,6 +41,13 @@ Applying for the **Demandbase UX Intern** role (agentic "pipeline AI" B2B platfo
 - Phone screens use the same tokens as the web (light canvas with soft washes, navy text and buttons, indigo tab bar). No hardcoded hex colours; use `src/theme.css` tokens.
 - Co is the product, not a character: Co's icon (`CoMark`) is the CoSell logo plus a state badge (pink dot = needs you, green tick = done). Suhani rejected every mascot (headphones orb, cute faces, 3D glass, tag character, sparkle). In storyboards Co appears only on her phone (screen glow, notification, buttons), never floating in the room.
 
+## Each case study has its own visual world (Suhani: no two projects should look the same)
+
+- CoSell: clean product-led SaaS, indigo and frosted glass (`src/work/cosell/V2.jsx`).
+- Paywise: **a scam case file under review** (approved by Suhani). Manila paper page, typed labels in Courier Prime on `<samp>` (the site font rule skips `samp`), a folder cover with a paper-clipped photo and a PAUSED stamp, the before storyboard as a cork evidence board with pins and red string, the after storyboard as a filed report stamped RESOLVED, the framing as a case-summary form, the three scam levers as Exhibits A–C with redacted caller lines, the brand as an identity card with paint chips. `src/work/paywise/V2.jsx` + `v2.css`; v2.css also repaints the old navy/mint bands as paper.
+- SteadyTrack: not decided yet. Proposed "the score" (sheet-music staves, tempo marks, the week as bars of music); Suhani hasn't approved it. Its current V2 blocks reuse the CoSell template and should be redone once a direction is chosen.
+- Envoy: the fourth project, not defined yet.
+
 ## Case study visual reference (Paywise, SteadyTrack, Envoy and any new project)
 
 Follow the visual approach of batchmate Savni Borde's portfolio (`C:\Users\suhan\Downloads\Savni Borde - Portfolio '26.pdf`; page renders in the scratchpad `savni/`). CoSell has been redone this way; do the same for Paywise, SteadyTrack and the fourth project, Envoy.
