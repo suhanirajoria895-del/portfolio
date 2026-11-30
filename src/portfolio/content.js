@@ -13,7 +13,7 @@ export const whatIDo =
   "I turn deep user research into clear, trustworthy products, from first insight to final pixel. Interfaces that feel obvious, flows that earn trust, and details that quietly do the work.";
 
 export const stats = [
-  { value: 70, suffix: "+", label: "High-fidelity screens", note: "designed for UGAO's admin and field apps at Wysbrx" },
+  { value: 150, suffix: "+", label: "High-fidelity screens", note: "designed for UGAO's admin and field apps at Wysbrx" },
   { value: 2, suffix: "", label: "Design internships", note: "product design at Wysbrx, research at ABDA Studio" },
   { value: 3, suffix: "", label: "Case studies", note: "AI commerce, payment safety and assistive health" },
 ];
@@ -97,7 +97,7 @@ export const experience = [
     org: "Wysbrx Technologies · UGAO for Industree Foundation",
     place: "Remote",
     points: [
-      "Redesigned admin and field app screens and designed new flows, delivering 70+ high-fidelity screens.",
+      "Redesigned admin and field app screens and designed new flows, delivering 150+ high-fidelity screens.",
       "Designed for accessibility: bilingual support, clear hierarchy and simple guided forms.",
       "Built a shared design system and worked closely with developers.",
     ],

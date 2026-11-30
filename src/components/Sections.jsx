@@ -174,7 +174,7 @@ const ELEMENTS = [
   { sym: "Pt", name: "Prototyping", g: "structure", used: "CoSell and Paywise have working demos on this site that you can click through." },
   { sym: "Ds", name: "Design systems", g: "craft", used: "Built UGAO's shared design system with the developers, and a smaller one for Rove." },
   { sym: "Ax", name: "Accessibility", g: "craft", used: "Bilingual screens, clear hierarchy and guided forms, so UGAO works for people with very different digital skills." },
-  { sym: "Vd", name: "Visual design", g: "craft", used: "70+ high-fidelity screens for UGAO, and every screen on this site." },
+  { sym: "Vd", name: "Visual design", g: "craft", used: "150+ high-fidelity screens for UGAO, and every screen on this site." },
   { sym: "Br", name: "Branding", g: "craft", used: "Created the brand for Rove, a companion app for music festivals." },
   { sym: "Ty", name: "Typography", g: "craft", used: "A good type scale does half the work on a screen. Hierarchy first, colour later." },
   { sym: "Fg", name: "Figma", g: "build", used: "Where most of my work lives: components, variables, auto layout and prototypes." },
