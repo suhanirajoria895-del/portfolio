@@ -13,6 +13,7 @@ export default defineConfig({
         paywise: resolve(import.meta.dirname, "work/paywise/index.html"),
         paywiseDemo: resolve(import.meta.dirname, "work/paywise/demo/index.html"),
         steadytrack: resolve(import.meta.dirname, "work/steadytrack/index.html"),
+        spatial: resolve(import.meta.dirname, "work/spatial/index.html"),
       },
     },
   },
