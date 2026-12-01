@@ -77,6 +77,7 @@ Follow the visual approach of batchmate Savni Borde's portfolio (`C:\Users\suhan
 - No "Figma to code" section on Paywise. Don't present code as the only way she prototypes.
 - Plain, short sentences. Avoid "leverage", "seamless", "robust", "empower", etc.
 - Don't reuse other people's illustrations or copy reference portfolios' text/visuals.
+- Suhani's title across the site is **Product Designer** (page titles, About lead, Role rows). Resume: `public/resume.pdf`, Product Designer version.
 - Push only when Suhani says so; she usually says "push it". Commit messages end with the Co-Authored-By line.
 
 ## Never commit
