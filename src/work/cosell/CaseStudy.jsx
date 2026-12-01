@@ -190,7 +190,7 @@ function Header() {
 
       <dl className="cs-facts cs-facts--row">
         {[
-          ["Role", "Solo: research, UX and UI, prototype"],
+          ["Role", "Solo product designer: research, UX and UI, prototype"],
           ["Type", "Personal project"],
           ["Platform", "Web app and mobile app"],
           ["Tools", "Figma, AI tools"],
