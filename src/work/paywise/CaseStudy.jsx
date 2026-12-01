@@ -234,7 +234,7 @@ function Header() {
 
       <dl className="rk-facts" data-reveal>
         {[
-          ["Role", "Solo: research, UX and UI, prototype"],
+          ["Role", "Solo product designer: research, UX and UI, prototype"],
           ["Type", "Personal project"],
           ["Platform", "Layer inside UPI apps, plus a companion app"],
           ["Tools", "Figma"],
