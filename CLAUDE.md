@@ -46,11 +46,11 @@ Applying for the **Demandbase UX Intern** role (agentic "pipeline AI" B2B platfo
 - CoSell: clean product-led SaaS, indigo and frosted glass (`src/work/cosell/V2.jsx`).
 - Paywise: **a scam case file under review** (approved by Suhani). Manila paper page, typed labels in Courier Prime on `<samp>` (the site font rule skips `samp`), a folder cover with a paper-clipped photo and a PAUSED stamp, the before storyboard as a cork evidence board with pins and red string, the after storyboard as a filed report stamped RESOLVED, the framing as a case-summary form, the three scam levers as Exhibits A–C with redacted caller lines, the brand as an identity card with paint chips. `src/work/paywise/V2.jsx` + `v2.css`; v2.css also repaints the old navy/mint bands as paper.
 - SteadyTrack: not decided yet. Proposed "the score" (sheet-music staves, tempo marks, the week as bars of music); Suhani hasn't approved it. Its current V2 blocks reuse the CoSell template and should be redone once a direction is chosen.
-- Envoy: the fourth project, not defined yet.
+- Fourth project: the spatial experience project (details still to come from Suhani). There is no "Envoy"; that name was a mistake.
 
-## Case study visual reference (Paywise, SteadyTrack, Envoy and any new project)
+## Case study visual reference (Paywise, SteadyTrack, the spatial project and any new project)
 
-Follow the visual approach of batchmate Savni Borde's portfolio (`C:\Users\suhan\Downloads\Savni Borde - Portfolio '26.pdf`; page renders in the scratchpad `savni/`). CoSell has been redone this way; do the same for Paywise, SteadyTrack and the fourth project, Envoy.
+Follow the visual approach of batchmate Savni Borde's portfolio (`C:\Users\suhan\Downloads\Savni Borde - Portfolio '26.pdf`; page renders in the scratchpad `savni/`). CoSell has been redone this way; do the same for Paywise, SteadyTrack and the fourth project (the spatial experience project).
 
 - Each project gets its own brand world: mark, palette, type and a poster-style cover.
 - One idea per block, short headlines, image-led layouts, little text.
