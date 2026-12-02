@@ -570,3 +570,42 @@ html, body { overflow-x: clip; }
 @media (max-width: 700px) { .gl__three { grid-template-columns: 1fr; } }
 .fan__card { background: #0b1714; }
 .team__photo { grid-row: auto; }
+
+/* ═════════ 2026-12 restructure: five rooms, a floor-plan sidebar, and a visit playhead ═════════ */
+
+/* floor-plan sidebar: rooms stacked like a plan, joined by doorways; a visitor dot sits in the room being read */
+.plan ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.plan li + li { margin-top: -2px; }
+.plan a { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 12px; padding: 4px 6px; border-radius: 10px; text-decoration: none; color: var(--text-2); font-size: 15px; font-weight: 500; }
+.plan a:hover { background: rgba(255, 255, 255, 0.5); color: var(--text); }
+.plan a[aria-current="true"] { color: var(--text); font-weight: 650; background: rgba(255, 255, 255, 0.7); }
+.plan a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.plan__room { position: relative; display: block; height: 44px; border: 2px solid rgba(14, 26, 23, 0.55); background: rgba(255, 255, 255, 0.35); }
+/* the doorway: a gap in the top wall of every room after the first */
+.plan li + li .plan__room::before { content: ""; position: absolute; top: -2px; left: 50%; width: 16px; height: 2px; translate: -50% 0; background: #e3ece8; }
+.plan li.is-past .plan__room { background: rgba(29, 90, 76, 0.14); }
+.plan a[aria-current="true"] .plan__room { background: rgba(29, 90, 76, 0.22); border-color: var(--teal); }
+.plan__dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 5px rgba(29, 90, 76, 0.2); animation: plan-step 1.6s ease-in-out infinite; }
+@keyframes plan-step { 50% { box-shadow: 0 0 0 9px rgba(29, 90, 76, 0.08); } }
+.plan__note { margin-top: 18px; font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
+
+/* playhead across the top of the page */
+.ph { position: fixed; z-index: 60; top: 0; left: 250px; right: 0; display: flex; align-items: center; gap: 14px; padding: 8px 20px; pointer-events: none; background: rgba(227, 236, 232, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.7); }
+.ph__track { position: relative; flex: 1; height: 3px; border-radius: 3px; background: rgba(14, 26, 23, 0.12); }
+.ph__track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: var(--teal); }
+.ph__track b { position: absolute; top: 50%; width: 11px; height: 11px; translate: -50% -50%; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px #e3ece8; }
+.ph__t { flex: none; padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.75); color: var(--text); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 1100px) { .ph { left: 0; } }
+
+/* entrance statement */
+.pt--entrance { padding-top: clamp(48px, 6vw, 88px); }
+.en { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.en h2 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.12; font-weight: 500; letter-spacing: -0.03em; color: var(--text); text-wrap: balance; }
+.en h2 b { font-weight: 650; }
+.en h2 mark { background: none; color: var(--teal); font-weight: 600; }
+.en p { font-size: 17px; line-height: 1.55; color: var(--text-2); }
+@media (max-width: 900px) { .en { grid-template-columns: 1fr; gap: 16px; } }
+
+.tr-next { max-width: 720px; padding: 20px 24px; border-radius: 18px; background: rgba(255, 255, 255, 0.55); font-size: 17px; line-height: 1.5; color: var(--text); }
+.tr-next b { font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { .plan__dot { animation: none; } }
