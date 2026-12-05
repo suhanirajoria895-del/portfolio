@@ -1,4 +1,4 @@
-# Throughline: interview kit
+# Plenum: interview kit
 
 Goal: test the bet that most cross-layer problems (space, content, light, sound, crowd, budget) are found at install week, and learn how teams share a view of the visit today. Three 20-minute calls are enough for the case study.
 

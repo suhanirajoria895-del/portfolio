@@ -1,6 +1,6 @@
 # SCENE — project brief
 
-Portfolio project 4 · 2026 · Working name (final name TBD: shortlist Mise, Throughline, Dwell)
+Portfolio project 4 · 2026 · Name: Plenum (earlier working names: Throughline, Mise, Dwell)
 
 ## One line
 

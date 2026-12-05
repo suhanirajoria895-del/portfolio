@@ -13,7 +13,7 @@ import {
 const World3D = lazy(() => import("./World3D.jsx"));
 
 const A = "/work/spatial/";
-const NAME = "Throughline"; // working name
+const NAME = "Plenum";
 const DEMO = "/work/spatial/demo/index.html";
 
 const PARTS = [

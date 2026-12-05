@@ -1,4 +1,4 @@
-/* Throughline: chapters, beats and the reference-style layouts. Loaded after case.css. */
+/* Plenum: chapters, beats and the reference-style layouts. Loaded after case.css. */
 :root { --ink: #0c1a16; --sage: #1d5a4c; --mint: #9fd3b8; --mist: #3c69ad; --night: #0b1714; --hl: #fff07a; --hl2: #b8f0cf; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 

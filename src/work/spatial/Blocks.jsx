@@ -74,7 +74,7 @@ export function Glance() {
   return (
     <section className="gl tr-wrap" aria-label="Project overview">
       <div className="gl__top" data-reveal>
-        <p className="gl__big"><b>Throughline</b> is a shared workspace where the people who design a physical space plan it together, <mark>walk the visit before it's built</mark>, and check it after it opens.</p>
+        <p className="gl__big"><b>Plenum</b> is a shared workspace where the people who design a physical space plan it together, <mark>walk the visit before it's built</mark>, and check it after it opens.</p>
         <div className="gl__over">
           <span>Project overview</span>
           <p>Stores, offices, clinics and hotels are designed by specialists who each work in their own tool. Problems between their work show up on site, in the last week. I designed one model they all work on, with a visitor who walks through it and shows where the layers clash.</p>
@@ -223,7 +223,7 @@ export function Landscape() {
         {TOOLS.map((d, i) => (
           <div key={d.t} className="ls__dot" style={{ left: `${d.x}%`, top: `${d.y}%`, "--i": i }}><i /><b>{d.t}</b><span>{d.e}</span></div>
         ))}
-        <div className="ls__us" style={{ left: "84%" }}><b>Throughline</b><span>Every layer, before and after opening</span></div>
+        <div className="ls__us" style={{ left: "84%" }}><b>Plenum</b><span>Every layer, before and after opening</span></div>
       </div>
       <p className="cap">Where today's tools sit. Positions are my reading of each category, not a measurement. Each tool is good at its own layer; none joins them.</p>
     </div>
