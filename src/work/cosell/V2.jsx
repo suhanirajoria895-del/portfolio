@@ -250,7 +250,7 @@ export function Brand() {
         <ul className="v2-co__faces" aria-label="Co's states">
           {[["idle", "Watching"], ["needsYou", "Needs you"], ["done", "Done"]].map(([st, t]) => (
             <li key={st}>
-              <CoMark state={st} size={44} />
+              <CoMark state={st} size={56} />
               <span>{t}</span>
             </li>
           ))}
