@@ -245,10 +245,10 @@ export function Brand() {
       <div className="v2-co">
         <div className="v2-co__copy">
           <h3>Co is the product, not a character</h3>
-          <p>One mark for the app and the agent inside it. A small dot shows what Co needs.</p>
+          <p>One mark for the app and the agent inside it. A badge on the mark shows when Co needs her, and when a job is done.</p>
         </div>
         <ul className="v2-co__faces" aria-label="Co's states">
-          {[["idle", "Watching"], ["needsYou", "Needs you"], ["done", "Done"]].map(([st, t]) => (
+          {[["needsYou", "Needs you"], ["done", "Done"]].map(([st, t]) => (
             <li key={st}>
               <CoMark state={st} size={56} />
               <span>{t}</span>
