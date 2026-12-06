@@ -20,7 +20,7 @@ const BEFORE = [
 ];
 
 const AFTER = [
-  ["w1", "2:10 AM", "The phone stays dark. Co spots the price drop and drafts a fix; nothing changes without her."],
+  ["w1", "2:10 AM", "The phone stays dark. Co spots the price drop and drafts a fix for the morning."],
   ["w2", "7:30 AM", "A 20-second brief, read aloud while she packs orders."],
   ["w3", "7:40 AM", "One click to approve the new price. Undo stays open for 24 hours."],
   ["w4", "10:30 PM", "Parcels packed, wrong fees already flagged. Co keeps watching overnight."],
@@ -57,7 +57,7 @@ export function Framing() {
         {[
           ["Who", "Sellers who run a small shop on two or three marketplaces, mostly on their own."],
           ["What gets in the way", "Each marketplace has its own dashboard, fees and deadlines, so problems surface late."],
-          ["Why tools don't fix it", "The data already exists. Sellers lack time to watch it, and repricers change prices without asking."],
+          ["Why tools don't fix it", "Repricers change prices without asking, and each marketplace's own AI sees only its own shop."],
         ].map(([k, v]) => (
           <div key={k} className="v2-frame__cell">
             <p className="cs-mono">{k}</p>

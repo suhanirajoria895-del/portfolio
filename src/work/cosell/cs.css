@@ -1694,3 +1694,7 @@ body::after { bottom: -360px; left: 120px; background: #ff9ec2; }
   .ds-icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .ds-canvas { animation: none; } }
+
+/* After the repetition pass: two learnings side by side */
+.rf__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+@media (max-width: 600px) { .rf__cards { grid-template-columns: 1fr; } }

@@ -305,7 +305,7 @@ export function DesignToCode() {
         <div className="d2c__tokens">
           <p className="cs-mono">Tokens, shared by Figma and code</p>
           <ul>
-            {[["--brand", "#4338CA", "Co's colour, used for actions"], ["--ink", "#14142B", "Text"], ["--sev-urgent", "#C2410C", "Urgent, never decoration"], ["--sev-watch", "#B45309", "Watch"], ["--radius-card", "24px", "Cards"], ["--space", "8pt grid", "All spacing"]].map(([t, v, d]) => (
+            {[["--brand", "#4F46E5", "Co's colour, used for actions"], ["--ink", "#14142B", "Text"], ["--sev-urgent", "#C2410C", "Urgent, never decoration"], ["--sev-watch", "#B45309", "Watch"], ["--radius-card", "24px", "Cards"], ["--space", "8pt grid", "All spacing"]].map(([t, v, d]) => (
               <li key={t}><code>{t}</code><span className="sw" style={{ background: v.startsWith("#") ? v : "transparent" }} aria-hidden="true" /><span>{v}</span><span className="d">{d}</span></li>
             ))}
           </ul>

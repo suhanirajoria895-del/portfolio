@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { CoMark } from "./CoMark.jsx";
-import { Coffee, Package, Scissors, Undo2, Tag, Receipt, UserRound, ShoppingCart, Truck, Sheet, Smile, Meh, Frown, Angry, Handshake, Target, Languages, Check, ArrowRight, Mail } from "lucide-react";
+import { Coffee, Package, Scissors, Undo2, Tag, Receipt, UserRound, ShoppingCart, Truck, Sheet, Smile, Meh, Frown, Angry, Languages, Check, ArrowRight, Mail } from "lucide-react";
 import DesignSystem from "./DesignSystem.jsx";
 
 import { AiKinds, CanWont, CoStates, SaidNo, EdgeScreens, Phones, IPhone, NextProject } from "./Extras.jsx";
@@ -200,10 +200,6 @@ function Header() {
       </dl>
 
       <ul className="cs-glance">
-        <li>
-          <b>1–3%</b>
-          <span>of sales lost to fee and return errors</span>
-        </li>
         <li className="mid">
           <CoMark state="needsYou" size={40} />
           <span><b>The design challenge:</b> letting software act while the seller stays in control</span>
@@ -222,7 +218,7 @@ function Problem() {
       n="01"
       kicker="Problem"
       title="Three marketplaces, every job done three times"
-      lede="Each marketplace has its own dashboard, fees and return rules. Sellers repeat the same jobs on each one, and errors go unnoticed."
+      lede="Each marketplace has its own dashboard, fees and return rules."
     >
       <Storyboard which="before" />
       <ol className="cs-chain" data-reveal>
@@ -291,7 +287,7 @@ function Statement() {
       <div>
         <p className="cs-big">1 to 3%</p>
         <p className="cs-body">
-          of sales lost to wrong fees and missed return claims. Most claims close in about 30 days.
+          of sales lost to wrong fees and missed return claims.
         </p>
         <p className="cs-note">Source: Mynd Solution, marketplace reconciliation guide.</p>
         <button type="button" className="cs-btn" onClick={() => setScan((s) => !s)} aria-pressed={scan}>
@@ -347,7 +343,7 @@ function Research() {
       <section className="aw" data-reveal>
         <header>
           <p className="cs-mono">Affinity mapping</p>
-          <h3>10–15 observations, four patterns</h3>
+          <h3>Four patterns</h3>
         </header>
         <div className="aw__cols">
           {AFFINITY.map(([title, c, notes, insight, impl], ci) => (
@@ -653,25 +649,11 @@ function Analysis() {
             <h3>Meera, 27</h3>
             <p className="pc__sub">Runs Meera Handloom from Jaipur, with one helper</p>
             <div className="pc__shops">
-              <span>3 marketplaces · about 350 listings</span>
+              <span>3 marketplaces · about 350 listings (estimates)</span>
             </div>
           </div>
           <blockquote><span className="cs-mono">Her need, in one line</span> Tell me what to fix today.</blockquote>
         </div>
-        <div className="pc__nums">
-          {[
-            ["3", "dashboards every morning"],
-            ["35 min", "just checking them"],
-            ["10 PM", "when payouts get reconciled"],
-            ["No time", "to check every fee"],
-          ].map(([n, l]) => (
-            <div key={l}>
-              <b>{n}</b>
-              <span>{l}</span>
-            </div>
-          ))}
-        </div>
-        <p className="cs-note pc__est">These numbers are estimates drawn from the research, not measurements of a real seller.</p>
         <div className="pc__grid">
           <div className="g">
             <p>Wants</p>
@@ -753,10 +735,6 @@ function Ecosystem() {
 function Define() {
   return (
     <Part title="The brief">
-      <blockquote className="cs-hmw" data-reveal>
-        <span className="cs-mono">How might we</span>
-        let a solo seller hand the repetitive marketplace work to an AI, <em>and stay in control of her shop?</em>
-      </blockquote>
       <div className="cs-rules" id="principles" data-reveal>
         <p className="hand cs-rules__title">Design principles</p>
         <div className="cs-rules__grid">
@@ -1400,9 +1378,7 @@ function Reflection() {
         <p className="cs-mono">What I learned</p>
         <div className="rf__cards">
           {[
-            [Handshake, "Approval needs evidence", "A seller can only judge a change if the screen shows the reason, her limits and a way to undo."],
             [Undo2, "Plan for wrong recommendations early", "Designing for \"Co got it wrong\" shaped the whole approval flow."],
-            [Target, "A ranked list replaced the charts", "Reducing home to a ranked list was the biggest simplification."],
             [Languages, "Hindi and voice are untested", "I expect them to help sellers working late, but this needs testing."],
           ].map(([Icon, t, d], i) => (
             <div key={t} style={{ "--r": `${[-2, 1.5, -1, 2][i]}deg` }}>

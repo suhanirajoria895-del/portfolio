@@ -177,6 +177,8 @@
 
 /* phones section: phones fill the panel */
 .cs-phones .ip-row .ip { max-width: 300px; }
-.cs-glance { grid-template-columns: 1fr 1.4fr; }
+.cs-glance { grid-template-columns: 1fr; }
+.cs-glance li.mid b { font-size: 22px; letter-spacing: -0.02em; }
+.cs-glance li.mid span { font-size: 20px; line-height: 1.35; }
 .pc__avatar--img { object-fit: cover; background: #fbf6ea; padding: 0; }
 .pc blockquote .cs-mono { display: block; margin-bottom: 6px; }
