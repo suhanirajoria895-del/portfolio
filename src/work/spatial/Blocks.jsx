@@ -81,7 +81,7 @@ export function Glance() {
         </div>
       </div>
       <figure className="gl__hero" data-reveal {...useTilt(4)}>
-        <img src={`${A}frame-arrive.webp`} alt="The product: the store model in the middle, layers on the left, what the visitor sees on the right, one timeline underneath." loading="lazy" />
+        <img src={`${A}screen-visit.webp`} alt="The product: the store model in the middle, layers on the left, what the visitor sees on the right, one timeline underneath." loading="lazy" />
       </figure>
       <ol className="gl__three" data-reveal>
         <li><b>Plan together</b><p>Every specialist works on one model of the space, each on their own layer.</p></li>

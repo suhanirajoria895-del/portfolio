@@ -24,11 +24,11 @@ export function useTilt(max = 8) {
 /* ── The main screen, toured: a camera moves to each part in turn ── */
 const STOPS = [
   { cx: 50, cy: 50, s: 1, t: "The main screen", d: "One model in the middle, layers on the left, the visit on the right, one timeline underneath." },
-  { cx: 46, cy: 43, s: 1.55, t: "The space, as one model", d: "Imported from CAD, so everyone recognises it. Zones, devices and issues sit on top of it." },
-  { cx: 9, cy: 38, s: 2.6, t: "Layers you switch on", d: "Sound, the accessible route and the crowd appear only when you need them. Issues are grouped by owner." },
-  { cx: 88, cy: 40, s: 2.4, t: "What the visitor sees and hears", d: "At this second: what is on screen, the sound level, the light. Below it, each issue with its reason." },
-  { cx: 84, cy: 4, s: 2.8, t: "Working together, live", d: "Teammates' avatars, comments and sharing sit in the top bar. You see who is in the model and where, so two people never fix the same clash." },
-  { cx: 50, cy: 89, s: 1.9, t: "One playhead for every layer", d: "Zone, light, sound and content move together. Diamonds mark issues; space plays the visit." },
+  { cx: 42, cy: 44, s: 1.5, t: "The space, as one model", d: "A 3D model of the real store, so everyone recognises it. Zones, issues and the visitor's path sit on top of it." },
+  { cx: 10, cy: 68, s: 2.6, t: "Layers you switch on", d: "Each layer has one owner. Sound, the accessible route and the crowd appear only when you need them." },
+  { cx: 88, cy: 40, s: 2.2, t: "What the visitor sees and hears", d: "At this second: what is on screen, the sound level, the light. Below it, the selected issue with its reason and owner." },
+  { cx: 82, cy: 4, s: 2.8, t: "Working together, live", d: "Teammates' avatars, comments and sharing sit in the top bar. Live cursors on the model show who is working where." },
+  { cx: 60, cy: 89, s: 1.9, t: "One playhead for every layer", d: "Zone, content, sound and light move together. Diamonds mark issues; space plays the visit." },
 ];
 export function Exploded() {
   const ref = useRef(null);
@@ -120,8 +120,9 @@ const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /* ── Two product views as a deck of screens in space ── */
 const DECK = [
-  ["screen-crowd.webp", "A crowd at peak", "At 200 visitors an hour the touch-wall queue spills across the main path. The estimate is a range with its confidence."],
-  ["screen-route.webp", "The accessible route", "A plinth leaves 0.8 m of clear width. The route layer marks it critical and sends it to the spatial designer."],
+  ["screen-plan.webp", "Plan", "Each element on the model shows its owner, its status and what Plenum predicts for it. The schedule flags a device that arrives after install starts."],
+  ["screen-crowd.webp", "A crowd", "At 120 visitors an hour the same model fills with people. The selected issue keeps its reason, its range and one owner."],
+  ["screen-after.webp", "After opening", "Anonymous counts show the real path and the real stay per zone next to what was predicted. A gap gets a reason and an owner."],
 ];
 export function Deck() {
   const [o, setO] = useState(0);

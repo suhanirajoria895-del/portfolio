@@ -14,7 +14,7 @@ const World3D = lazy(() => import("./World3D.jsx"));
 
 const A = "/work/spatial/";
 const NAME = "Plenum";
-const DEMO = "/work/spatial/demo/index.html";
+const DEMO = "/work/spatial/live/index.html";
 
 const PARTS = [
   ["cover", "Cover"],
@@ -237,13 +237,13 @@ function MainScreen() {
         <Corridor />
       </Stage>
       <W className="beat">
-        <Sub title="Try it">The full prototype, running here. Space plays the visit; drag the timeline to move through it.</Sub>
+        <Sub title="Try it">The full prototype, running here. Space plays the visit; drag the timeline to move through it. Plan and After opening are at the top.</Sub>
         <div className="tr-demo" data-reveal>
           {live ? (
             <iframe src={DEMO} title={`${NAME} live prototype`} loading="lazy" />
           ) : (
             <button className="tr-demo__start" onClick={() => setLive(true)}>
-              <img src={`${A}frame-budget.webp`} alt="" />
+              <img src={`${A}screen-crowd.webp`} alt="" />
               <span className="tr-demo__play"><b>▶</b>Start the prototype<small>Runs in this page. Nothing to install.</small></span>
             </button>
           )}

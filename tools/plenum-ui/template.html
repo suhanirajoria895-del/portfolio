@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plenum · Walk the visit</title>
+<link rel="icon" href="plenum-icon.svg" />
+<style>
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+:root {
+  --bg: #060908;
+  --glass: rgba(14, 20, 18, 0.62);
+  --glass-strong: rgba(14, 20, 18, 0.78);
+  --line: rgba(232, 244, 238, 0.10);
+  --line-strong: rgba(232, 244, 238, 0.18);
+  --ink: #eef4f1;
+  --ink-2: #b9c6c0;
+  --ink-3: #8e9c96;
+  --mint: #7ff0c8;
+  --mint-dim: rgba(127, 240, 200, 0.14);
+  --urgent: #ff8a6b;
+  --watch: #f2c46b;
+  --info: #9cc7e0;
+  --z-arrival: #e2c9a3;
+  --z-discovery: #7fd6c2;
+  --z-interactive: #a9c9e6;
+  --z-showcase: #e8b57c;
+  --r: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden;
+  font-family: "Instrument Sans", system-ui, sans-serif; font-size: 13px; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.glass { background: var(--glass); border: 1px solid var(--line); border-radius: var(--r);
+  backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 50px rgba(0,0,0,0.35); }
+
+/* ---------- stage: the store render and everything drawn on it ---------- */
+.stage { position: absolute; left: 40px; top: 70px; width: 1300px; aspect-ratio: 16 / 9; }
+.stage img.store { width: 100%; height: 100%; display: block; }
+.stage::after { content: ""; position: absolute; inset: -80px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--bg) 92%); }
+.overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pt { position: absolute; transform: translate(-50%, -50%); }
+
+/* visitor path */
+.path-done { fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(127,240,200,0.7)); }
+.path-todo { fill: none; stroke: rgba(238,244,241,0.55); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.visitor { width: 18px; height: 18px; border-radius: 50%; background: var(--mint);
+  box-shadow: 0 0 0 5px rgba(127,240,200,0.22), 0 0 22px 4px rgba(127,240,200,0.55); }
+.visitor::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(127,240,200,0.45); }
+.visitor-tag { position: absolute; left: 22px; top: -30px; white-space: nowrap; padding: 5px 9px; border-radius: 999px;
+  background: var(--mint); color: #062018; font-weight: 600; font-size: 12px; }
+
+/* zone chips */
+.zone { display: flex; align-items: center; gap: 7px; padding: 6px 10px 6px 8px; border-radius: 999px;
+  background: rgba(10, 15, 13, 0.72); border: 1px solid var(--line-strong); white-space: nowrap;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.zone i { width: 8px; height: 8px; border-radius: 3px; }
+.zone b { font-weight: 600; font-size: 12px; }
+.zone span { color: var(--ink-2); font-size: 11.5px; }
+.zone.on { border-color: rgba(127,240,200,0.6); box-shadow: 0 0 0 3px var(--mint-dim); }
+
+/* issue pins */
+.pin { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 13px;
+  color: #1a0f0a; border: 2px solid rgba(255,255,255,0.85); }
+.pin.urgent { background: var(--urgent); box-shadow: 0 0 0 6px rgba(255,138,107,0.22), 0 0 24px rgba(255,138,107,0.6); }
+.pin.watch { background: var(--watch); box-shadow: 0 0 0 6px rgba(242,196,107,0.18); }
+.pin.info { background: var(--info); box-shadow: 0 0 0 6px rgba(156,199,224,0.16); }
+.pin.sel { width: 38px; height: 38px; font-size: 15px; }
+.pin.sel::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1.5px solid rgba(255,138,107,0.55); }
+.callout { position: absolute; left: 34px; top: -50px; width: max-content; max-width: 300px; padding: 10px 12px; border-radius: 12px;
+  background: var(--glass-strong); border: 1px solid rgba(255,138,107,0.45); color: var(--ink); font-weight: 500;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); line-height: 1.35; }
+.callout small { display: block; color: var(--ink-2); font-weight: 400; font-size: 11.5px; margin-top: 3px; }
+.sound-ring { width: 150px; height: 70px; border-radius: 50%; border: 1.5px dashed rgba(242,196,107,0.75);
+  background: radial-gradient(ellipse, rgba(242,196,107,0.16), transparent 70%); }
+
+/* teammate cursors */
+.cursor { width: 0; height: 0; }
+.cursor svg { position: absolute; left: -2px; top: -2px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+.cursor span { position: absolute; left: 14px; top: 14px; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  white-space: nowrap; color: #0b0f0e; }
+
+/* ---------- top bar ---------- */
+.top { position: absolute; left: 16px; right: 16px; top: 14px; height: 48px; display: flex; align-items: center;
+  padding: 0 8px 0 14px; gap: 14px; border-radius: 16px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; letter-spacing: 0.01em; }
+.mark { width: 24px; height: 24px; display: block; filter: drop-shadow(0 0 8px rgba(127,240,200,0.35)); }
+.crumbs { color: var(--ink-2); display: flex; gap: 6px; align-items: center; }
+.crumbs b { color: var(--ink); font-weight: 500; }
+.sep { width: 1px; height: 22px; background: var(--line-strong); }
+.modes { margin: 0 auto; display: flex; padding: 3px; gap: 2px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); }
+.modes button { padding: 7px 14px; border-radius: 9px; color: var(--ink-2); font-weight: 500; }
+.modes button.on { background: rgba(127,240,200,0.16); color: var(--mint); box-shadow: 0 0 0 1px rgba(127,240,200,0.35) inset; }
+.right { display: flex; align-items: center; gap: 10px; }
+.avatars { display: flex; }
+.av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 600;
+  color: #0b0f0e; border: 2px solid #121816; margin-left: -4px; letter-spacing: 0; }
+.av.live { box-shadow: 0 0 0 2px var(--mint); }
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 10px; border: 1px solid var(--line-strong);
+  color: var(--ink); font-weight: 500; background: rgba(255,255,255,0.04); }
+.btn.primary { background: var(--mint); color: #062018; border-color: transparent; font-weight: 600; }
+
+/* ---------- left: layers ---------- */
+.layers { position: absolute; left: 16px; top: 432px; width: 276px; padding: 14px; }
+.h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.h b { font-weight: 600; font-size: 13.5px; }
+.h span { color: var(--ink-3); font-size: 12px; }
+.row { display: flex; align-items: center; gap: 10px; padding: 8px 8px; border-radius: 10px; }
+.row + .row { margin-top: 2px; }
+.row.on { background: rgba(255,255,255,0.045); }
+.row svg { flex: none; color: var(--ink-2); }
+.row .nm { flex: 1; font-weight: 500; }
+.row .nm small { display: block; color: var(--ink-3); font-weight: 400; font-size: 11.5px; }
+.tg { width: 30px; height: 18px; border-radius: 999px; background: rgba(255,255,255,0.14); position: relative; flex: none; }
+.tg::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #d9e3df; }
+.tg.on { background: var(--mint); } .tg.on::after { left: 14px; background: #062018; }
+.av.sm { width: 20px; height: 20px; font-size: 9.5px; margin: 0; border-width: 1.5px; }
+.note { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 11.5px; }
+
+/* ---------- right: visitor + issue ---------- */
+.side { position: absolute; right: 16px; top: 76px; width: 320px; display: flex; flex-direction: column; gap: 12px; }
+.card { padding: 14px; }
+.now-time { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 10px; }
+.now-time b { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+.now-time span { color: var(--ink-2); }
+.kv { display: grid; grid-template-columns: 54px 1fr; row-gap: 7px; font-size: 12.5px; }
+.kv dt { color: var(--ink-3); } .kv dd { color: var(--ink); }
+.sev { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+.sev.urgent { background: rgba(255,138,107,0.16); color: var(--urgent); }
+.sev i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.issue h3 { font-size: 16px; font-weight: 600; margin: 10px 0 4px; letter-spacing: -0.005em; }
+.issue .meta { color: var(--ink-2); font-size: 12px; display: flex; gap: 8px; align-items: center; }
+.why { margin-top: 12px; padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); }
+.why b { font-size: 12px; font-weight: 600; color: var(--mint); }
+.why p { margin-top: 5px; color: var(--ink); line-height: 1.45; font-size: 12.5px; }
+.range { margin-top: 10px; }
+.range .bar { position: relative; height: 26px; border-radius: 8px; background: rgba(255,255,255,0.05); }
+.range .stay { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; background: rgba(127,240,200,0.22);
+  border: 1px solid rgba(127,240,200,0.6); }
+.range .film { position: absolute; top: 11px; height: 4px; border-radius: 2px; background: var(--urgent); }
+.range .lbl { display: flex; justify-content: space-between; color: var(--ink-3); font-size: 11px; margin-top: 4px; }
+.range .legend { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--ink-2); margin-top: 6px; }
+.range .legend i { display: inline-block; width: 10px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.fix { margin-top: 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.fix b { color: var(--ink); font-weight: 500; }
+.actions { display: flex; gap: 8px; margin-top: 12px; }
+.actions .btn { flex: 1; justify-content: center; }
+.step { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 12px; }
+.step button { width: 22px; height: 22px; border-radius: 7px; border: 1px solid var(--line-strong); color: var(--ink); line-height: 1; }
+.list .it { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid var(--line); }
+.list .it:first-of-type { border-top: 0; }
+.list .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.list .t { flex: 1; } .list .t small { display: block; color: var(--ink-3); font-size: 11.5px; }
+.list .tm { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 12px; }
+
+/* ---------- bottom: timeline ---------- */
+.dock { position: absolute; left: 308px; right: 16px; bottom: 14px; height: 166px; display: flex; gap: 16px; padding: 14px 16px 14px 14px; }
+.transport { width: 150px; display: flex; flex-direction: column; gap: 10px; }
+.play { width: 44px; height: 44px; border-radius: 14px; background: var(--mint); color: #062018; display: grid; place-items: center;
+  box-shadow: 0 0 22px rgba(127,240,200,0.35); }
+.tnow { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tnow span { color: var(--ink-3); font-size: 13px; font-weight: 500; }
+.who { color: var(--ink-2); font-size: 12px; }
+.tracks { flex: 1; position: relative; }
+.ticks { display: flex; justify-content: space-between; color: var(--ink-3); font-size: 11px; margin-left: 70px; height: 16px; }
+.track { display: flex; align-items: center; height: 22px; margin-top: 5px; }
+.track > b { width: 70px; font-weight: 500; color: var(--ink-2); font-size: 12px; }
+.lane { flex: 1; position: relative; height: 100%; }
+.seg { position: absolute; top: 2px; bottom: 2px; border-radius: 6px; padding: 0 8px; display: flex; align-items: center;
+  font-size: 11.5px; white-space: nowrap; overflow: hidden; color: var(--ink); border: 1px solid var(--line); background: rgba(255,255,255,0.05); }
+.marks { position: relative; margin-left: 70px; height: 14px; margin-top: 2px; }
+.marks::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line); }
+.mk { position: absolute; top: 3px; width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.playhead { position: absolute; top: 18px; bottom: -4px; width: 2px; background: var(--mint); box-shadow: 0 0 10px rgba(127,240,200,0.7); }
+.playhead::before { content: ""; position: absolute; top: -2px; left: -5px; width: 12px; height: 12px; border-radius: 4px; background: var(--mint); }
+
+/* ---------- interaction ---------- */
+.pt.flip .visitor-tag { left: auto; right: 22px; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+button.row { width: 100%; text-align: left; }
+button.row:hover { background: rgba(255,255,255,0.06); }
+.row:not(.on) .nm { color: var(--ink-2); }
+.row.on .tg { background: var(--mint); } .row.on .tg::after { left: 14px; background: #062018; }
+.tg::after { transition: left .18s ease; }
+.pin { cursor: pointer; transition: opacity .25s, transform .25s, width .2s, height .2s; }
+.pin.ahead { opacity: 0.42; box-shadow: none; }
+.pin.off, .zone.off { display: none; }
+.pin.hit { animation: hit 0.9s ease-out; }
+@keyframes hit { 0% { transform: translate(-50%, -50%) scale(1.6); } 100% { transform: translate(-50%, -50%) scale(1); } }
+.pin.sel.watch::before { border-color: rgba(242,196,107,0.6); } .pin.sel.info::before { border-color: rgba(156,199,224,0.6); }
+.callout.watch { border-color: rgba(242,196,107,0.5); } .callout.info { border-color: rgba(156,199,224,0.5); }
+.sev.watch { background: rgba(242,196,107,0.16); color: var(--watch); }
+.sev.info { background: rgba(156,199,224,0.16); color: var(--info); }
+.sound-ring { transition: opacity .3s; }
+.sound-ring.quiet { opacity: 0.25; }
+.crowd-dot { width: 9px; height: 9px; border-radius: 50%; background: #d7fff0; opacity: 0.8;
+  box-shadow: 0 0 0 3px rgba(127,240,200,0.18), 0 0 10px rgba(127,240,200,0.5); }
+.lane.off { opacity: 0.28; }
+.tracks { cursor: pointer; border-radius: 8px; }
+.tracks.drag { cursor: grabbing; }
+.mk { cursor: pointer; } .mk.ahead { opacity: 0.45; }
+.mk.sel { box-shadow: 0 0 0 2px #0b0f0e, 0 0 0 3.5px currentColor; }
+.who { text-align: left; padding: 4px 0; }
+.who b { color: var(--mint); font-weight: 600; }
+.tnow .cur { font-size: 22px; color: var(--ink); font-weight: 600; }
+.modes button:not(.on):hover { color: var(--ink); }
+.toast { position: absolute; left: 50%; top: 74px; transform: translate(-50%, -6px); padding: 9px 14px; border-radius: 12px; opacity: 0;
+  pointer-events: none; transition: opacity .2s, transform .2s; font-weight: 500; z-index: 5; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.issue h3, .issue .why p, .issue .fix { transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- modes ---------- */
+body:not(.mode-walk) .m-walk, body:not(.mode-plan) .m-plan, body:not(.mode-after) .m-after { display: none !important; }
+:root { --l-space: #e2c9a3; --l-light: #f5e19a; --l-sound: #c7b6e8; --l-content: #7fd6c2; --l-device: #a9c9e6; }
+/* plan: element tags on the model */
+.el { width: 0; height: 0; }
+.el .dotp { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #f4fffa;
+  box-shadow: 0 0 0 4px rgba(244,255,250,0.18), 0 0 12px rgba(127,240,200,0.5); }
+.el .stem { position: absolute; left: -0.5px; bottom: 6px; width: 1px; height: 26px; background: rgba(238,244,241,0.5); }
+.el .tag { position: absolute; left: 0; bottom: 32px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px;
+  padding: 6px 10px 6px 8px; border-radius: 10px; background: rgba(10,15,13,0.8); border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; font-weight: 500; font-size: 12px; transition: opacity .2s; }
+.el .tag i { width: 8px; height: 8px; border-radius: 3px; flex: none; }
+.el .tag em { font-style: normal; color: #1a0f0a; background: var(--urgent); border-radius: 999px; font-size: 10.5px; font-weight: 600; padding: 1px 6px; }
+.el .tag em.watch { background: var(--watch); } .el .tag em.info { background: var(--info); }
+.el.sel .tag { border-color: rgba(127,240,200,0.75); box-shadow: 0 0 0 3px var(--mint-dim); }
+.el.sel .dotp { background: var(--mint); }
+.el.dim .tag, .el.dim .dotp, .el.dim .stem { opacity: 0.28; }
+.zrow { width: 100%; text-align: left; display: grid; grid-template-columns: 10px 1fr auto; gap: 4px 10px; align-items: center; padding: 9px 8px; border-radius: 10px; }
+.zrow + .zrow { margin-top: 2px; }
+.zrow:hover, .zrow.on { background: rgba(255,255,255,0.06); }
+.zrow i { width: 10px; height: 10px; border-radius: 3px; }
+.zrow b { font-weight: 500; } .zrow span { color: var(--ink-2); font-size: 12px; }
+.zrow .meter { grid-column: 2 / 4; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.zrow .meter s { display: block; height: 100%; background: var(--mint); border-radius: 2px; }
+.zrow small { grid-column: 2 / 4; color: var(--ink-3); font-size: 11.5px; }
+.lchip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: rgba(255,255,255,0.06); }
+.lchip i { width: 7px; height: 7px; border-radius: 2px; }
+.status { color: var(--ink-2); font-size: 12px; }
+.why-sub { color: var(--ink-2) !important; font-size: 12px !important; margin-top: 8px !important; }
+.clash { width: 100%; margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; text-align: left;
+  border: 1px solid rgba(255,138,107,0.4); background: rgba(255,138,107,0.08); font-weight: 500; }
+.clash:hover { background: rgba(255,138,107,0.14); }
+.clash small { display: block; color: var(--ink-2); font-weight: 400; font-size: 11.5px; }
+.clash span:first-child { flex: 1; } .clash .go { color: var(--mint); font-weight: 600; white-space: nowrap; }
+.clash.none { border-color: var(--line); background: rgba(255,255,255,0.03); color: var(--ink-2); cursor: default; }
+.insp h3 { font-size: 16px; font-weight: 600; margin: 10px 0 4px; }
+.insp .meta { color: var(--ink-2); font-size: 12px; display: flex; gap: 8px; align-items: center; }
+.kv.wide { grid-template-columns: 74px 1fr; }
+/* plan: schedule */
+.gantt .seg.warn { border-color: rgba(255,138,107,0.7); background: rgba(255,138,107,0.18); cursor: pointer; }
+.today { position: absolute; top: 18px; bottom: 0; width: 2px; background: var(--mint); box-shadow: 0 0 8px rgba(127,240,200,0.6); }
+.today::before { content: "Today"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); color: var(--mint) !important; font-size: 11px; font-weight: 600; color: var(--ink); background: #0e1412; padding: 0 4px; }
+.gantt .track { margin-top: 3px; height: 17px; }
+.gantt .seg { font-size: 11px; }
+.wticks { position: relative; margin-left: 70px; height: 16px; color: var(--ink-3); font-size: 11px; }
+.wticks span { position: absolute; white-space: nowrap; }
+.af-why .meta { display: flex; gap: 8px; align-items: center; color: var(--ink-2); font-size: 12px; }
+/* after: measured */
+.heat { border-radius: 50%; pointer-events: none; mix-blend-mode: screen; transition: opacity .3s, width .3s, height .3s; }
+.path-real { fill: none; stroke: var(--mint); stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(127,240,200,0.6)); }
+.path-plan { fill: none; stroke: rgba(238,244,241,0.6); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.zlab { padding: 6px 10px; border-radius: 10px; background: rgba(10,15,13,0.8); border: 1px solid var(--line-strong); white-space: nowrap;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 12px; }
+.zlab b { font-weight: 600; display: block; } .zlab span { color: var(--ink-2); }
+.zlab.out { border-color: rgba(255,138,107,0.6); } .zlab.out b { color: var(--urgent); }
+.turn { padding: 5px 9px; border-radius: 999px; background: var(--urgent); color: #1a0f0a; font-weight: 600; font-size: 12px; white-space: nowrap; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.kpis div b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.kpis div span { color: var(--ink-2); font-size: 12px; line-height: 1.35; display: block; }
+.zr { display: grid; grid-template-columns: 78px 1fr 40px; gap: 10px; align-items: center; padding: 6px 0; font-size: 12.5px; }
+.zr .bar { position: relative; height: 14px; border-radius: 5px; background: rgba(255,255,255,0.05); }
+.zr .band { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; background: rgba(127,240,200,0.2); border: 1px solid rgba(127,240,200,0.5); }
+.zr .real { position: absolute; top: -2px; width: 4px; height: 18px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); }
+.zr.out .real { background: var(--urgent); } .zr.out .v { color: var(--urgent); }
+.zr .v { text-align: right; font-variant-numeric: tabular-nums; }
+.zkey { display: flex; gap: 14px; color: var(--ink-3); font-size: 11.5px; margin-top: 4px; }
+.af-why { margin-top: 10px; } .af-why .actions { margin-top: 10px; }
+.hours { display: flex; align-items: flex-end; gap: 6px; padding-top: 4px; }
+.hb { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; border-radius: 8px; padding: 0 0 2px; }
+.hb s { width: 70%; border-radius: 5px 5px 2px 2px; background: rgba(127,240,200,0.28); transition: background .2s; }
+.hb span { color: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.hb:hover s { background: rgba(127,240,200,0.5); }
+.hb.on s { background: var(--mint); box-shadow: 0 0 14px rgba(127,240,200,0.5); } .hb.on span { color: var(--ink); font-weight: 600; }
+.hb em { font-style: normal; font-size: 11px; color: var(--ink-2); }
+
+/* fit the 1440 × 900 screen into any window */
+#app { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+</style>
+</head>
+<body class="mode-walk">
+<div id="app">
+
+<div class="stage" id="stage">
+  <img class="store" src="store.webp" alt="Isometric model of the flagship store at night: arrival with a tree and cash wrap, a lounge facing a curved LED film wall, three demo tables, and an arched niche wall of objects in the showcase." />
+  <svg class="overlay m-walk" id="paths" viewBox="0 0 1000 562.5" preserveAspectRatio="none"></svg>
+  <div class="overlay m-walk" id="marks"></div>
+  <div class="overlay m-plan" id="marks-plan"></div>
+  <svg class="overlay m-after" id="paths-after" viewBox="0 0 1000 562.5" preserveAspectRatio="none"></svg>
+  <div class="overlay m-after" id="marks-after"></div>
+</div>
+
+<header class="top glass">
+  <div class="brand"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><g><g stroke-width="3.6" stroke-linecap="round"><path d="M10 55V30a22 22 0 0 1 44 0V55" stroke="#7ff0c8"/><path d="M17.5 55V30a14.5 14.5 0 0 1 29 0V55" stroke="#53c7a2"/><path d="M25 55V30a7 7 0 0 1 14 0V55" stroke="#2c8a72"/></g><circle cx="32" cy="44" r="3.06" fill="#ecfff7"/></g></svg>Plenum</div>
+  <span class="sep"></span>
+  <div class="crumbs">Lumen Labs <span>/</span> <b>Flagship store, level 1</b></div>
+  <nav class="modes" aria-label="Mode">
+    <button data-mode="plan">Plan</button>
+    <button data-mode="walk" class="on" aria-current="true">Walk the visit</button>
+    <button data-mode="after">After opening</button>
+  </nav>
+  <div class="right">
+    <div class="avatars">
+      <span class="av live" style="background:#f2c46b">LB</span>
+      <span class="av live" style="background:#a9c9e6">SM</span>
+      <span class="av live" style="background:#e8b57c">RV</span>
+      <span class="av" style="background:#c7b6e8">AK</span>
+      <span class="av" style="background:#9fd6a8">IN</span>
+    </div>
+    <button class="btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Comments</button>
+    <button class="btn primary">Share</button>
+  </div>
+</header>
+
+<aside class="layers glass m-walk" aria-label="Layers">
+  <div class="h"><b>Layers</b><span>5 owners</span></div>
+  <button class="row on" data-layer="space" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg><span class="nm">Space<small>Rohan · spatial</small></span><span class="tg"></span></button>
+  <button class="row on" data-layer="light" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span class="nm">Light<small>Sam · technical</small></span><span class="tg"></span></button>
+  <button class="row on" data-layer="sound" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="nm">Sound<small>Sam · technical</small></span><span class="tg"></span></button>
+  <button class="row on" data-layer="content" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9.5v4l3.5-2z"/></svg><span class="nm">Content<small>Lea · content</small></span><span class="tg"></span></button>
+  <button class="row on" data-layer="route" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 6M12 10H7M9 13a5 5 0 1 0 5 6"/></svg><span class="nm">Accessible route<small>Checks width and turns</small></span><span class="tg"></span></button>
+  <button class="row" data-layer="crowd" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><span class="nm">Crowd<small id="crowd-sub">Off · one visitor</small></span><span class="tg"></span></button>
+  <p class="note">People, brand and numbers are illustrative.</p>
+</aside>
+
+<aside class="side m-walk">
+  <section class="card glass" aria-label="Visitor now">
+    <div class="h"><b id="v-zone">Visitor is in Discovery</b><span id="v-zone-n">Zone 2 of 4</span></div>
+    <div class="now-time"><b id="v-time">3:45</b><span>into a 12:40 visit</span></div>
+    <dl class="kv">
+      <dt>Sees</dt><dd id="v-sees">Origin film · runs 4:00</dd>
+      <dt>Hears</dt><dd id="v-hears">Film audio · 62 dB</dd>
+      <dt>Light</dt><dd id="v-light">Dim · 2700 K, 150 lux</dd>
+    </dl>
+  </section>
+
+  <section class="card glass issue" aria-label="Selected issue" aria-live="polite">
+    <div class="issue meta"><span class="sev" id="i-sev"><i></i>Urgent</span><span id="i-seen">Seen at 3:40</span><span class="step"><button id="i-prev" aria-label="Previous issue">‹</button><span id="i-count">2 of 5</span><button id="i-next" aria-label="Next issue">›</button></span></div>
+    <h3 id="i-title">Film is longer than the stay</h3>
+    <div class="meta" id="i-kind">Content clashes with visitor flow</div>
+    <div class="meta" style="margin-top:6px" id="i-owner"></div>
+    <div class="why">
+      <b>Why this?</b>
+      <p id="i-why"></p>
+      <div class="range" id="i-chart"></div>
+    </div>
+    <p class="fix" id="i-fix"></p>
+    <div class="actions"><button class="btn">Comment</button><button class="btn primary" id="i-send">Send to Lea</button></div>
+  </section>
+</aside>
+
+<!-- ===== Plan mode ===== -->
+<aside class="layers glass m-plan" aria-label="Zones">
+  <div class="h"><b>Zones</b><span>Click to focus</span></div>
+  <div id="pl-zones"></div>
+  <p class="note">People, brand and numbers are illustrative.</p>
+</aside>
+<aside class="side m-plan">
+  <section class="card glass insp" aria-label="Selected element" aria-live="polite">
+    <div class="issue meta"><span class="lchip" id="pe-layer"></span><span class="status" id="pe-status"></span></div>
+    <h3 id="pe-name"></h3>
+    <div class="meta" id="pe-owner"></div>
+    <dl class="kv" id="pe-props" style="margin-top:12px"></dl>
+    <div class="why"><b>Plenum predicts</b><p id="pe-pred"></p><div class="range" id="pe-chart"></div><p class="why-sub" id="pe-why"></p></div>
+    <button class="clash" id="pe-clash"></button>
+  </section>
+  <section class="card glass" aria-label="Changes today">
+    <div class="h"><b>Changes today</b><span>3 people</span></div>
+    <div class="list" id="pl-feed"></div>
+  </section>
+</aside>
+<footer class="dock glass m-plan" aria-label="Road to opening">
+  <div class="transport">
+    <div class="who">Opens in</div>
+    <div class="tnow"><span class="cur">7 weeks</span></div>
+    <div class="who">Today is week 5 of 12.<br />Install starts week 9.</div>
+  </div>
+  <div class="tracks" id="pl-tracks"></div>
+</footer>
+
+<!-- ===== After opening mode ===== -->
+<aside class="layers glass m-after" aria-label="Measured from">
+  <div class="h"><b>Measured from</b><span>4 sources</span></div>
+  <div id="af-src"></div>
+  <p class="note">Anonymous counts only. No faces or IDs are stored.</p>
+</aside>
+<aside class="side m-after">
+  <section class="card glass" aria-label="Since opening">
+    <div class="h"><b>First 14 days</b><span>Illustrative</span></div>
+    <div class="kpis" id="af-kpis"></div>
+  </section>
+  <section class="card glass" aria-label="Predicted and real stay">
+    <div class="h"><b>Predicted stay and real stay</b><span>3 of 4 in range</span></div>
+    <div id="af-zones"></div>
+    <div class="why af-why"><b>Why is Showcase short?</b>
+      <p>62% of visitors turn back at the demo tables. From there the slatted screen hides the niche wall, so they do not see there is more.</p>
+      <p class="fix"><b>Possible fix:</b> open the screen by one bay, or move the object film to the end wall.</p>
+      <div class="meta" style="margin-top:8px"><span class="av sm" style="background:#e8b57c">RV</span>Rohan Varma owns this · spatial designer</div>
+      <div class="actions"><button class="btn">Comment</button><button class="btn primary">Send to Rohan</button></div>
+    </div>
+  </section>
+</aside>
+<footer class="dock glass m-after" aria-label="Visitors by hour">
+  <div class="transport">
+    <div class="who">Saturday, week 2</div>
+    <div class="tnow"><span class="cur" id="af-hour">18:00</span></div>
+    <div class="who" id="af-hour-n">127 visitors this hour</div>
+  </div>
+  <div class="tracks hours" id="af-hours" role="group" aria-label="Pick an hour"></div>
+</footer>
+
+<div class="toast glass" id="toast" role="status"></div>
+
+<footer class="dock glass m-walk" aria-label="Timeline">
+  <div class="transport">
+    <button class="play" id="play" aria-label="Play visit"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path id="play-ic" d="M7 4.5v15l12-7.5z"/></svg></button>
+    <div class="tnow"><span class="cur" id="t-now">3:45</span> <span>/ 12:40</span></div>
+    <button class="who" id="speed" aria-label="Playback speed">One visitor · <b>4×</b></button>
+  </div>
+  <div class="tracks" id="tracks" role="slider" tabindex="0" aria-label="Time in the visit" aria-valuemin="0" aria-valuemax="760" aria-valuenow="225"></div>
+</footer>
+
+</div>
+<script>
+const P = __POINTS__;
+const VB_W = 1000, VB_H = 562.5;
+const T = 760;                                       // seconds in one visit (12:40)
+const $ = id => document.getElementById(id);
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- data (illustrative) ---------- */
+const ZONES = [["zone_arrival", "Arrival", "--z-arrival", "0:45–1:50", 0, 110], ["zone_discovery", "Discovery", "--z-discovery", "1:00–2:00", 110, 250],
+               ["zone_interactive", "Interactive", "--z-interactive", "3:00–5:20", 250, 570], ["zone_showcase", "Showcase", "--z-showcase", "1:10–2:20", 570, 760]];
+const LANES = [
+  ["Zone", null,       [[0, 110, "Arrival", "--z-arrival"], [110, 250, "Discovery", "--z-discovery"], [250, 570, "Interactive", "--z-interactive"], [570, 760, "Showcase", "--z-showcase"]]],
+  ["Content", "content", [[20, 100, "Welcome loop"], [130, 370, "Origin film · 4:00", null, "Origin film · runs 4:00"], [400, 520, "Touch stories", null, "Touch stories on the tablets"], [620, 700, "Object film"]]],
+  ["Sound", "sound",   [[0, 110, "Ambient bed", null, "Ambient bed · 48 dB"], [110, 370, "Film audio", null, "Film audio · 62 dB"], [370, 570, "Soundscape", null, "Soundscape · 54 dB"], [570, 760, "Low hum", null, "Low hum · 45 dB"]]],
+  ["Light", "light",   [[0, 110, "Warm, bright", null, "Warm, bright · 3000 K, 500 lux"], [110, 250, "Dim", null, "Dim · 2700 K, 150 lux"], [250, 570, "Task light", null, "Task light · 4000 K, 750 lux"], [570, 760, "Spot", null, "Spot · 3000 K, 300 lux"]]],
+];
+const PEOPLE = { lea: ["LB", "Lea Brandt", "content designer", "#f2c46b"], sam: ["SM", "Sam Mehta", "technical designer", "#a9c9e6"], rohan: ["RV", "Rohan Varma", "spatial designer", "#e8b57c"] };
+const ISSUES = [
+  { t: 50, at: "cash_wrap", layer: "space", sev: "watch", owner: "rohan", title: "Queue at the cash wrap crosses the path",
+    kind: "Space clashes with visitor flow", call: "Queue reaches the entry path", why: "At 0:50 the predicted queue is 4 to 7 people. There is room for 3 before it blocks the way in.",
+    chart: { min: 0, max: 10, ticks: [0, 2, 4, 6, 8, 10], band: [4, 7, "Predicted queue · medium confidence"], line: [3, "Room before the path"] },
+    fix: "turn the queue line along the window wall." },
+  { t: 220, at: "led_wall", layer: "content", sev: "urgent", owner: "lea", title: "Film is longer than the stay",
+    kind: "Content clashes with visitor flow", call: "Film runs 4:00, the stay is 1–2 min", why: "The origin film runs 4:00. Visitors are predicted to spend 1 to 2 minutes in Discovery, so most leave before the product appears at 3:10.",
+    chart: { min: 0, max: 4, ticks: ["0:00", "1:00", "2:00", "3:00", "4:00"], band: [1, 2, "Predicted stay · medium confidence"], bar: [0, 4, "Film"] },
+    fix: "cut a 60 to 90 s version, or show the product in the first 30 s." },
+  { t: 260, at: "sound_bleed", layer: "sound", sev: "watch", owner: "sam", title: "Film audio reaches the demo tables",
+    kind: "Sound clashes with content", call: "Film audio at the tables: 58–64 dB", why: "The demo videos on the tablets play at 55 dB. The film audio is predicted to reach the tables at 58 to 64 dB, so it covers them.",
+    chart: { min: 40, max: 80, ticks: [40, 50, 60, 70, 80], band: [58, 64, "Film audio at the tables · high confidence"], line: [55, "Demo videos"] },
+    fix: "aim the film speakers at the lounge, or drop the film to 55 dB after 2:00." },
+  { t: 370, at: "glare", layer: "light", sev: "info", owner: "sam", title: "Glare on the tablet screens",
+    kind: "Light clashes with content", call: "Two spots hit the tablets", why: "Two spots over the demo tables hit the tablet screens at a low angle. Visitors standing at the near side see a reflection.",
+    chart: null, fix: "tilt both spots about 10° toward the back wall." },
+  { t: 570, at: "route_block", layer: "route", sev: "urgent", owner: "rohan", title: "Accessible route narrows to 80 cm",
+    kind: "Space clashes with the accessible route", call: "Clear width 80 cm, needs 90 cm", why: "Between the plinths and the shelving the route is 80 cm wide. A wheelchair route needs at least 90 cm of clear width.",
+    chart: { min: 60, max: 120, ticks: [60, 75, 90, 105, 120], band: [78, 82, "Clear width"], line: [90, "Needed"] },
+    fix: "move the front plinth 15 cm toward the wall." },
+];
+
+/* ---------- path timing: path index at each second ---------- */
+const KEYS = [[0, 0], [3, 60], [4.5, 110], [7.6, 225], [8.6, 250], [11, 400], [13, 520], [14, 570], [16, 690], [17, 760]];
+const path = P.path.map(([u, v]) => [u * VB_W, v * VB_H]);
+function indexAt(t) {
+  for (let i = 1; i < KEYS.length; i++) if (t <= KEYS[i][1]) {
+    const [i0, t0] = KEYS[i - 1], [i1, t1] = KEYS[i]; return i0 + (i1 - i0) * (t - t0) / (t1 - t0);
+  }
+  return path.length - 1;
+}
+function pointAt(t) {
+  const n = Math.min(Math.max(indexAt(Math.min(Math.max(t, 0), T)), 0), path.length - 1);
+  const c = Math.min(Math.floor(n), path.length - 2), f = n - c;
+  return { c, xy: [path[c][0] + (path[c + 1][0] - path[c][0]) * f, path[c][1] + (path[c + 1][1] - path[c][1]) * f] };
+}
+const line = pts => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- stage ---------- */
+const marks = $("marks");
+const put = (u, v, html, cls = "", tag = "div") => {
+  const d = document.createElement(tag); d.className = "pt " + cls;
+  d.style.left = (u * 100) + "%"; d.style.top = (v * 100) + "%"; d.innerHTML = html; marks.appendChild(d); return d;
+};
+const ring = put(...P.sound_bleed, "", "sound-ring");
+const zoneEls = ZONES.map(([k, n, c, t]) => put(P[k][0], P[k][1] + 0.05, `<i style="background:var(${c})"></i><b>${n}</b><span>${t}</span>`, "zone"));
+const pins = ISSUES.map((is, i) => {
+  const b = put(...P[is.at], String(i + 1), `pin ${is.sev}`, "button");
+  b.setAttribute("aria-label", `Issue ${i + 1}: ${is.title}`); b.onclick = () => select(i, true); return b;
+});
+const crowdEls = Array.from({ length: 14 }, () => { const d = put(0, 0, "", "crowd-dot"); d.style.display = "none"; return d; });
+const visitor = put(0, 0, `<div class="visitor"></div><div class="visitor-tag">Visitor · 3:45</div>`);
+const vtag = visitor.querySelector(".visitor-tag");
+
+const arrow = c => `<svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 2l13 7-6 1.6L6.4 17z" fill="${c}" stroke="#0b0f0e" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+[["cursor_lea", "Lea · content", "#f2c46b"], ["cursor_sam", "Sam · technical", "#a9c9e6", 0.02, -0.12], ["cursor_rohan", "Rohan · spatial", "#e8b57c", -0.1, -0.07]]
+  .forEach(([k, n, c, du = 0, dv = 0]) => put(P[k][0] + du, P[k][1] + 0.03 + dv, arrow(c) + `<span style="background:${c}">${n}</span>`, "cursor"));
+
+/* ---------- timeline ---------- */
+const tracks = $("tracks");
+let html = `<div class="ticks">${[0, 2, 4, 6, 8, 10, 12].map(m => `<span>${m}:00</span>`).join("")}</div>`;
+html += `<div class="marks">${ISSUES.map((is, i) => `<span class="mk" data-i="${i}" style="left:${is.t / T * 100}%;background:var(--${is.sev});color:var(--${is.sev})"></span>`).join("")}</div>`;
+LANES.forEach(([name, layer, segs]) => {
+  html += `<div class="track"><b>${name}</b><div class="lane" ${layer ? `data-layer="${layer}"` : ""}>` + segs.map(([a, b, t, c]) =>
+    `<div class="seg" style="left:${a / T * 100}%;width:${(b - a) / T * 100}%;${c ? `background:color-mix(in srgb, var(${c}) 22%, transparent);border-color:color-mix(in srgb, var(${c}) 45%, transparent)` : ""}">${t}</div>`).join("") + `</div></div>`;
+});
+tracks.innerHTML = html;
+const ph = document.createElement("div"); ph.className = "playhead"; tracks.appendChild(ph);
+const mkEls = [...tracks.querySelectorAll(".mk")];
+
+/* ---------- state ---------- */
+const q = new URLSearchParams(location.search);
+const state = { t: +(q.get("t") ?? 225), playing: false, speed: 4, sel: 1, layers: { space: 1, light: 1, sound: 1, content: 1, route: 1, crowd: q.get("crowd") === "1" ? 1 : 0 } };
+const SPEEDS = [1, 4, 16];
+const visible = () => ISSUES.map((_, i) => i).filter(i => state.layers[ISSUES[i].layer]);
+const segAt = (lane, t) => LANES[lane][2].find(([a, b]) => t >= a && t < b);
+
+function render() {
+  const t = state.t, L = state.layers;
+  // path + visitor
+  const { c, xy } = pointAt(t);
+  $("paths").innerHTML = `<path class="path-todo" d="${line([xy, ...path.slice(c + 1)])}"/><path class="path-done" d="${line([...path.slice(0, c + 1), xy])}"/>`;
+  visitor.style.left = xy[0] / VB_W * 100 + "%"; visitor.classList.toggle("flip", xy[0] / VB_W > 0.62); visitor.style.top = xy[1] / VB_H * 100 + "%";
+  vtag.textContent = L.crowd ? `Visitor 1 of 120 · ${fmt(t)}` : `Visitor · ${fmt(t)}`;
+  // crowd: one visitor every ~55 s ahead and behind
+  crowdEls.forEach((d, k) => {
+    const tt = t + (k - 6.5) * 55 + (k % 3) * 9;
+    const show = L.crowd && tt > 0 && tt < T;
+    d.style.display = show ? "" : "none";
+    if (show) { const p = pointAt(tt).xy; const j = ((k * 37) % 11 - 5) * 1.6; d.style.left = (p[0] + j) / VB_W * 100 + "%"; d.style.top = (p[1] - j * 0.6) / VB_H * 100 + "%"; }
+  });
+  // zone
+  const zi = ZONES.findIndex(z => t >= z[4] && t < z[5]); const z = ZONES[zi < 0 ? 3 : zi];
+  zoneEls.forEach((e, i) => e.classList.toggle("on", i === (zi < 0 ? 3 : zi)));
+  $("v-zone").textContent = `Visitor is in ${z[1]}`; $("v-zone-n").textContent = `Zone ${(zi < 0 ? 3 : zi) + 1} of 4`;
+  $("v-time").textContent = fmt(t); $("t-now").textContent = fmt(t);
+  const s1 = segAt(1, t), s2 = segAt(2, t), s3 = segAt(3, t);
+  $("v-sees").textContent = L.content ? (s1 ? (s1[4] || s1[2]) : "Products on display") : "Content layer hidden";
+  $("v-hears").textContent = L.sound ? (s2 ? s2[4] : "Quiet") : "Sound layer hidden";
+  $("v-light").textContent = L.light ? (s3 ? s3[4] : "House light") : "Light layer hidden";
+  ring.classList.toggle("off", !L.sound); ring.style.display = L.sound ? "" : "none";
+  ring.classList.toggle("quiet", !(t >= 110 && t < 370));
+  // pins and marks
+  ISSUES.forEach((is, i) => {
+    const on = !!L[is.layer], ahead = t < is.t - 0.5;
+    pins[i].classList.toggle("off", !on); pins[i].classList.toggle("ahead", ahead); pins[i].classList.toggle("sel", i === state.sel);
+    mkEls[i].style.display = on ? "" : "none"; mkEls[i].classList.toggle("ahead", ahead); mkEls[i].classList.toggle("sel", i === state.sel);
+  });
+  tracks.querySelectorAll(".lane[data-layer]").forEach(l => l.classList.toggle("off", !L[l.dataset.layer]));
+  ph.style.left = `calc(70px + (100% - 70px) * ${t / T})`;
+  tracks.setAttribute("aria-valuenow", Math.round(t)); tracks.setAttribute("aria-valuetext", fmt(t));
+  $("play-ic").setAttribute("d", state.playing ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M7 4.5v15l12-7.5z");
+  $("play").setAttribute("aria-label", state.playing ? "Pause visit" : "Play visit");
+  $("speed").innerHTML = `${L.crowd ? "Crowd · 120 an hour" : "One visitor"} · <b>${state.speed}×</b>`;
+  $("crowd-sub").textContent = L.crowd ? "On · 120 visitors an hour" : "Off · one visitor";
+}
+
+function renderIssue() {
+  const vis = visible();
+  if (!vis.includes(state.sel)) { const at = ISSUES[state.sel]?.t ?? state.t; state.sel = vis.length ? vis.reduce((a, b) => Math.abs(ISSUES[b].t - at) < Math.abs(ISSUES[a].t - at) ? b : a) : -1; }
+  const card = document.querySelector(".issue.card");
+  card.style.visibility = state.sel < 0 ? "hidden" : "";
+  marks.querySelectorAll(".callout").forEach(e => e.remove());
+  if (state.sel < 0) return;
+  const is = ISSUES[state.sel], [ini, name, role, col] = PEOPLE[is.owner];
+  $("i-sev").className = "sev " + is.sev; $("i-sev").innerHTML = `<i></i>${{ urgent: "Urgent", watch: "Watch", info: "Info" }[is.sev]}`;
+  $("i-seen").textContent = `Seen at ${fmt(is.t)}`;
+  $("i-count").textContent = `${vis.indexOf(state.sel) + 1} of ${vis.length}`;
+  $("i-title").textContent = is.title; $("i-kind").textContent = is.kind;
+  $("i-owner").innerHTML = `<span class="av sm" style="background:${col}">${ini}</span>${name} owns this · ${role}`;
+  $("i-why").textContent = is.why;
+  $("i-fix").innerHTML = `<b>Possible fix:</b> ${is.fix}`;
+  $("i-send").textContent = `Send to ${name.split(" ")[0]}`;
+  const ch = is.chart;
+  if (!ch) $("i-chart").innerHTML = "";
+  else {
+    const x = v => (v - ch.min) / (ch.max - ch.min) * 100;
+    $("i-chart").innerHTML = `<div class="bar"><div class="stay" style="left:${x(ch.band[0])}%;width:${x(ch.band[1]) - x(ch.band[0])}%"></div>` +
+      (ch.bar ? `<div class="film" style="left:${x(ch.bar[0])}%;width:${x(ch.bar[1]) - x(ch.bar[0])}%"></div>` : "") +
+      (ch.line ? `<div style="position:absolute;top:2px;bottom:2px;width:2px;border-radius:1px;background:var(--urgent);left:calc(${x(ch.line[0])}% - 1px)"></div>` : "") +
+      `</div><div class="lbl">${ch.ticks.map(v => `<span>${v}</span>`).join("")}</div>` +
+      `<div class="legend"><span><i style="background:rgba(127,240,200,0.7)"></i>${ch.band[2]}</span><span><i style="background:var(--urgent)${ch.line ? ";width:3px;height:10px" : ""}"></i>${(ch.bar || ch.line)[ch.bar ? 2 : 1]}</span></div>`;
+  }
+  pins[state.sel].insertAdjacentHTML("beforeend", `<div class="callout ${is.sev}">${is.call}<small>${ZONES.find(z => is.t >= z[4] && is.t < z[5])[1]} · seen at ${fmt(is.t)}</small></div>`);
+}
+
+function select(i, seek) {
+  state.sel = i;
+  if (seek) { state.t = ISSUES[i].t; state.playing = false; }
+  renderIssue(); render();
+}
+
+/* ---------- playback ---------- */
+let last = 0;
+function tick(now) {
+  if (!state.playing) return;
+  const dt = last ? (now - last) / 1000 : 0; last = now;
+  const prev = state.t;
+  state.t = Math.min(T, state.t + dt * state.speed);
+  // a clash shows up the second the visitor reaches it
+  const hit = ISSUES.findIndex((is, i) => state.layers[is.layer] && prev < is.t && state.t >= is.t);
+  if (hit >= 0) { select(hit, false); if (!reduced) { pins[hit].classList.remove("hit"); void pins[hit].offsetWidth; pins[hit].classList.add("hit"); } }
+  if (state.t >= T) state.playing = false;
+  render();
+  requestAnimationFrame(tick);
+}
+function setPlaying(on) {
+  if (on && state.t >= T) state.t = 0;
+  state.playing = on; last = 0; render();
+  if (on) requestAnimationFrame(tick);
+}
+$("play").onclick = () => setPlaying(!state.playing);
+$("speed").onclick = () => { state.speed = SPEEDS[(SPEEDS.indexOf(state.speed) + 1) % SPEEDS.length]; render(); };
+$("i-prev").onclick = () => { const v = visible(); select(v[(v.indexOf(state.sel) - 1 + v.length) % v.length], true); };
+$("i-next").onclick = () => { const v = visible(); select(v[(v.indexOf(state.sel) + 1) % v.length], true); };
+
+// scrub: click or drag on the timeline; marks select their issue
+function seekFromEvent(e) {
+  const r = tracks.getBoundingClientRect(), k = r.width / tracks.offsetWidth, x0 = r.left + 70 * k;
+  state.t = Math.min(T, Math.max(0, (e.clientX - x0) / (r.width - 70 * k) * T)); render();
+}
+tracks.addEventListener("pointerdown", e => {
+  const mk = e.target.closest(".mk"); if (mk) { select(+mk.dataset.i, true); return; }
+  state.playing = false; tracks.setPointerCapture(e.pointerId); tracks.classList.add("drag"); seekFromEvent(e);
+});
+tracks.addEventListener("pointermove", e => { if (tracks.classList.contains("drag")) seekFromEvent(e); });
+tracks.addEventListener("pointerup", () => tracks.classList.remove("drag"));
+tracks.addEventListener("keydown", e => {
+  const d = { ArrowLeft: -5, ArrowRight: 5, PageDown: -60, PageUp: 60 }[e.key];
+  if (d) { state.t = Math.min(T, Math.max(0, state.t + d)); state.playing = false; render(); e.preventDefault(); }
+  if (e.key === "Home" || e.key === "End") { state.t = e.key === "Home" ? 0 : T; render(); e.preventDefault(); }
+});
+document.addEventListener("keydown", e => {
+  if (mode === "walk" && e.key === " " && !e.target.closest("button")) { setPlaying(!state.playing); e.preventDefault(); }
+});
+
+// layers
+document.querySelectorAll(".row[data-layer]").forEach(b => b.onclick = () => {
+  const k = b.dataset.layer; state.layers[k] = state.layers[k] ? 0 : 1;
+  b.classList.toggle("on", !!state.layers[k]); b.setAttribute("aria-pressed", !!state.layers[k]);
+  renderIssue(); render();
+});
+document.querySelectorAll(".row[data-layer]").forEach(b => { const on = !!state.layers[b.dataset.layer]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+
+/* ================= modes ================= */
+const putIn = (box, u, v, html, cls = "", tag = "div") => {
+  const d = document.createElement(tag); d.className = "pt " + cls;
+  d.style.left = (u * 100) + "%"; d.style.top = (v * 100) + "%"; d.innerHTML = html; box.appendChild(d); return d;
+};
+const LAYER = { space: ["Space", "--l-space"], light: ["Light", "--l-light"], sound: ["Sound", "--l-sound"], content: ["Content", "--l-content"], device: ["Devices", "--l-device"] };
+const person = k => { const [ini, name, role, col] = PEOPLE[k]; return `<span class="av sm" style="background:${col}">${ini}</span>${name} owns this · ${role}`; };
+
+/* ---------- Plan ---------- */
+const ELS = [
+  { id: "wall", at: P.led_wall, dv: -0.02, layer: "content", owner: "lea", zone: 1, name: "Curved LED wall", status: "In review",
+    props: [["Size", "9 m wide, 3 m high"], ["Plays", "Origin film · 4:00"], ["Seen from", "Arrival and the lounge"]],
+    pred: "Visitors stay 1:00 to 2:00 in Discovery.", chart: { min: 0, max: 4, ticks: ["0:00", "1:00", "2:00", "3:00", "4:00"], band: [1, 2, "Predicted stay · medium confidence"], bar: [0, 4, "Film"] },
+    why: "Based on the lounge seating, the path width and that the next zone is visible from the sofa.", issue: 1 },
+  { id: "till", at: P.cash_wrap, layer: "space", owner: "rohan", zone: 0, name: "Cash wrap", status: "Approved",
+    props: [["Size", "3.6 m counter, 2 tills"], ["Queue room", "3 people before the path"]],
+    pred: "At the Saturday peak the queue is 4 to 7 people.", chart: { min: 0, max: 10, ticks: [0, 2, 4, 6, 8, 10], band: [4, 7, "Predicted queue · medium confidence"], line: [3, "Room"] },
+    why: "Based on 120 visitors an hour and an average of 50 s at the till.", issue: 0 },
+  { id: "spk", at: P.sound_bleed, du: -0.05, dv: 0.03, layer: "sound", owner: "sam", zone: 1, name: "Film speakers, 2", status: "Draft",
+    props: [["Level", "62 dB at the sofa"], ["Plays", "Film audio"]],
+    pred: "58 to 64 dB reaches the demo tables.", chart: { min: 40, max: 80, ticks: [40, 50, 60, 70, 80], band: [58, 64, "At the tables · high confidence"], line: [55, "Demo videos"] },
+    why: "Based on the speaker angle, the open plan and the hard floor.", issue: 2 },
+  { id: "spots", at: P.glare, du: 0.02, dv: -0.02, layer: "light", owner: "sam", zone: 2, name: "Track spots, 6", status: "In review",
+    props: [["Light", "4000 K, 750 lux on the tables"], ["Angle", "30° from vertical"]],
+    pred: "Two spots reflect off the tablet screens.", chart: null, why: "Based on the spot angle and where visitors stand at the tables.", issue: 3 },
+  { id: "tabs", at: [P.zone_interactive[0] + 0.035, P.zone_interactive[1] - 0.075], layer: "device", owner: "lea", zone: 2, name: "Demo tablets, 6", status: "Ordered",
+    props: [["Arrive", "Week 11"], ["Plays", "Touch stories"]],
+    pred: "Tablets arrive 2 weeks after install starts.", chart: null, why: "From the supplier date. Content needs them in week 9 to load and test.", late: true },
+  { id: "plinth", at: P.plinths, layer: "space", owner: "rohan", zone: 3, name: "Plinths, 3", status: "Approved",
+    props: [["Size", "60 cm square, 90 to 110 cm tall"], ["Clear width", "80 cm to the shelving"]],
+    pred: "The route is 80 cm wide here. It needs 90 cm.", chart: { min: 60, max: 120, ticks: [60, 75, 90, 105, 120], band: [78, 82, "Clear width"], line: [90, "Needed"] },
+    why: "Measured on the model, not predicted.", issue: 4 },
+  { id: "tree", at: P.tree, du: -0.045, dv: -0.03, layer: "space", owner: "rohan", zone: 0, name: "Pachira tree", status: "Approved",
+    props: [["Planter", "1.6 m round"], ["Height", "2.4 m"]], pred: "No clash with the path or the sightline to the LED wall.", chart: null, why: "Checked against the visitor path and the view from the door." },
+];
+const ZPLAN = [["Arrival", "--z-arrival", "0:45–1:50", 90], ["Discovery", "--z-discovery", "1:00–2:00", 60], ["Interactive", "--z-interactive", "3:00–5:20", 45], ["Showcase", "--z-showcase", "1:10–2:20", 75]];
+const plan = { sel: "wall", zone: -1 };
+const planBox = $("marks-plan");
+const elEls = ELS.map(e => {
+  const iss = e.issue != null ? ISSUES[e.issue] : null;
+  const d = putIn(planBox, e.at[0] + (e.du || 0), e.at[1] + (e.dv || 0),
+    `<span class="stem"></span><span class="dotp"></span><button class="tag"><i style="background:var(${LAYER[e.layer][1]})"></i>${e.name}${iss ? `<em class="${iss.sev}">1</em>` : e.late ? `<em>Late</em>` : ""}</button>`, "el");
+  d.querySelector(".tag").onclick = () => { plan.sel = e.id; renderPlan(); };
+  return d;
+});
+$("pl-zones").innerHTML = ZPLAN.map(([n, c, t, r], i) => {
+  const k = ELS.filter(e => e.zone === i).length;
+  return `<button class="zrow" data-z="${i}"><i style="background:var(${c})"></i><b>${n}</b><span>${t}</span><span class="meter"><s style="width:${r}%"></s></span><small>${k} element${k === 1 ? "" : "s"} · ${r}% designed</small></button>`;
+}).join("");
+document.querySelectorAll(".zrow").forEach(b => b.onclick = () => { const z = +b.dataset.z; plan.zone = plan.zone === z ? -1 : z; renderPlan(); });
+$("pl-feed").innerHTML = [
+  ["#f2c46b", "Lea set the origin film to 4:00", "LED wall · 2 h ago"],
+  ["#a9c9e6", "Sam moved 2 speakers toward the lounge", "Discovery · 4 h ago"],
+  ["#e8b57c", "Rohan added the third plinth", "Showcase · 5 h ago"],
+].map(([c, t, s]) => `<div class="it"><span class="dot" style="background:${c}"></span><span class="t">${t}<small>${s}</small></span></div>`).join("");
+
+function chartHTML(ch) {
+  if (!ch) return "";
+  const x = v => (v - ch.min) / (ch.max - ch.min) * 100;
+  return `<div class="bar"><div class="stay" style="left:${x(ch.band[0])}%;width:${x(ch.band[1]) - x(ch.band[0])}%"></div>` +
+    (ch.bar ? `<div class="film" style="left:${x(ch.bar[0])}%;width:${x(ch.bar[1]) - x(ch.bar[0])}%"></div>` : "") +
+    (ch.line ? `<div style="position:absolute;top:2px;bottom:2px;width:2px;border-radius:1px;background:var(--urgent);left:calc(${x(ch.line[0])}% - 1px)"></div>` : "") +
+    `</div><div class="lbl">${ch.ticks.map(v => `<span>${v}</span>`).join("")}</div>` +
+    `<div class="legend"><span><i style="background:rgba(127,240,200,0.7)"></i>${ch.band[2]}</span><span><i style="background:var(--urgent)"></i>${ch.bar ? ch.bar[2] : ch.line[1]}</span></div>`;
+}
+function renderPlan() {
+  const e = ELS.find(x => x.id === plan.sel);
+  ELS.forEach((x, i) => { elEls[i].classList.toggle("sel", x.id === plan.sel); elEls[i].classList.toggle("dim", plan.zone >= 0 && x.zone !== plan.zone); });
+  document.querySelectorAll(".zrow").forEach(b => b.classList.toggle("on", +b.dataset.z === plan.zone));
+  const [ln, lc] = LAYER[e.layer];
+  $("pe-layer").innerHTML = `<i style="background:var(${lc})"></i>${ln}`;
+  $("pe-status").textContent = `${ZPLAN[e.zone][0]} · ${e.status}`;
+  $("pe-name").textContent = e.name; $("pe-owner").innerHTML = person(e.owner);
+  $("pe-props").innerHTML = e.props.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join(""); $("pe-props").className = "kv wide";
+  $("pe-pred").textContent = e.pred; $("pe-chart").innerHTML = chartHTML(e.chart); $("pe-why").textContent = e.why;
+  const c = $("pe-clash");
+  if (e.issue != null) { const is = ISSUES[e.issue]; c.className = "clash"; c.innerHTML = `<span>${is.title}<small>Clash · ${{ urgent: "Urgent", watch: "Watch", info: "Info" }[is.sev]} · seen at ${fmt(is.t)} in the visit</small></span><span class="go">Walk it ›</span>`; c.onclick = () => { setMode("walk"); select(e.issue, true); }; c.disabled = false; }
+  else if (e.late) { c.className = "clash"; c.innerHTML = `<span>Late device<small>Arrives week 11, install starts week 9</small></span><span class="go">See schedule</span>`; c.onclick = () => $("pl-tracks").querySelector(".warn").focus(); c.disabled = false; }
+  else { c.className = "clash none"; c.textContent = "No clashes"; c.onclick = null; c.disabled = true; }
+}
+// road to opening, in weeks
+(() => {
+  const W = 12, x = w => w / W * 100;
+  const rows = [
+    ["Phase", null, [[0, 2, "Concept"], [2, 6, "Design"], [6, 9, "Build"], [9, 11, "Install"], [11, 12, "Open"]]],
+    ["Space", "--l-space", [[0, 5, "Layout"], [5, 9, "Joinery"], [9, 10.5, "Fit-out"]]],
+    ["Light", "--l-light", [[2, 6, "Lighting plan"], [9, 10, "Focus"]]],
+    ["Sound", "--l-sound", [[3, 6, "Speaker plan"], [9.5, 11, "Tuning"]]],
+    ["Content", "--l-content", [[0, 3, "Scripts"], [3, 9, "Film and stories"], [9, 10.5, "Load"]]],
+    ["Devices", "--l-device", [[4, 5, "Order"], [11, 11.8, "Tablets", "warn"]]],
+  ];
+  let h = `<div class="wticks">${[[0, "Week 1"], [2, "Week 3"], [6, "Week 7"], [8, "Week 9"], [10, "Week 11"], [11, "Open"]].map(([a, t]) => `<span style="left:${x(a)}%">${t}</span>`).join("")}</div><div class="gantt">`;
+  rows.forEach(([n, c, segs]) => {
+    h += `<div class="track"><b>${n}</b><div class="lane">` + segs.map(([a, b, t, w]) =>
+      `<div class="seg${w ? " warn" : ""}" ${w ? 'tabindex="0" role="button" aria-label="Tablets arrive week 11, after install starts. Open the tablets."' : ""} style="left:${x(a)}%;width:${x(b - a)}%;${c && !w ? `background:color-mix(in srgb, var(${c}) 18%, transparent);border-color:color-mix(in srgb, var(${c}) 40%, transparent)` : ""}">${t}</div>`).join("") + `</div></div>`;
+  });
+  $("pl-tracks").innerHTML = h + `</div><div class="today" style="left:calc(70px + (100% - 70px) * ${4.6 / W})"></div>`;
+  const w = $("pl-tracks").querySelector(".warn");
+  w.onclick = () => { plan.sel = "tabs"; renderPlan(); };
+  w.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); w.click(); } };
+})();
+
+/* ---------- After opening ---------- */
+const HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+const VISITS = [22, 41, 58, 77, 71, 64, 68, 85, 109, 127, 102, 41];   // Saturday, illustrative
+const REAL = [["Arrival", 0, 3, 1.25, "1:15", [0.75, 1.83]], ["Discovery", 1, 3, 1.33, "1:20", [1, 2]], ["Interactive", 2, 6, 3.6, "3:36", [3, 5.33]], ["Showcase", 3, 3, 0.83, "0:50", [1.17, 2.33], true]];
+const after = { hour: 9, src: { door: 1, sensors: 1, till: 1, film: 1 } };
+const afBox = $("marks-after");
+const heatEls = [["zone_arrival", 0.7], ["zone_discovery", 0.85], ["zone_interactive", 1], ["zone_showcase", 0.35]].map(([k, w]) => {
+  const d = putIn(afBox, P[k][0], P[k][1], "", "heat"); d.dataset.w = w; return d;
+});
+REAL.forEach(([n, , , , v, rg, out], i) => {
+  const k = ["zone_arrival", "zone_discovery", "zone_interactive", "zone_showcase"][i];
+  putIn(afBox, P[k][0], P[k][1] + 0.06, `<b>${n} · ${v}</b><span>Predicted ${fmt(rg[0] * 60)}–${fmt(rg[1] * 60)}</span>`, "zlab" + (out ? " out" : ""));
+});
+const tb = P.path[12]; putIn(afBox, tb[0] + 0.02, tb[1] - 0.075, "62% turn back here", "turn");
+(() => {
+  const pp = P.path.map(([u, v]) => [u * VB_W, v * VB_H]);
+  const back = [[0.585, 0.665], [0.47, 0.6], [0.36, 0.53], [0.24, 0.47], [0.15, 0.4], [0.11, 0.34]].map(([u, v]) => [u * VB_W, v * VB_H]);
+  $("paths-after").innerHTML = `<path class="path-plan" d="${line(pp)}"/>` +
+    `<path class="path-real" style="stroke-width:5" d="${line(pp.slice(0, 13))}"/>` +
+    `<path class="path-real" style="stroke-width:3.5;opacity:.85;stroke:#ff9f86" d="${line([pp[12], ...back])}"/>` +
+    `<path class="path-real" style="stroke-width:2;opacity:.75" d="${line(pp.slice(12))}"/>`;
+})();
+$("af-kpis").innerHTML = [["9,820", "visits"], ["9:50", "average visit, 12:40 planned"], ["38%", "reach Showcase"], ["64%", "see the product in the film"]]
+  .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+$("af-zones").innerHTML = REAL.map(([n, , , real, v, rg, out]) => {
+  const x = m => m / 6 * 100;
+  return `<div class="zr${out ? " out" : ""}"><span>${n}</span><span class="bar"><span class="band" style="left:${x(rg[0])}%;width:${x(rg[1] - rg[0])}%"></span><span class="real" style="left:${x(real)}%"></span></span><span class="v">${v}</span></div>`;
+}).join("") + `<div class="zkey"><span>Band: predicted</span><span>Line: real</span></div>`;
+$("af-src").innerHTML = [["door", "Door counter", "In and out, every minute"], ["sensors", "Overhead sensors", "Paths as dots, no images kept"], ["till", "Tills", "Sales by zone"], ["film", "Film player", "Plays and where people stop"]]
+  .map(([k, n, s]) => `<button class="row on" data-src="${k}" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0"/></svg><span class="nm">${n}<small>${s}</small></span><span class="tg"></span></button>`).join("");
+document.querySelectorAll(".row[data-src]").forEach(b => b.onclick = () => {
+  const k = b.dataset.src; after.src[k] = after.src[k] ? 0 : 1; b.classList.toggle("on", !!after.src[k]); b.setAttribute("aria-pressed", !!after.src[k]); renderAfter();
+});
+$("af-hours").innerHTML = HOURS.map((h, i) => `<button class="hb" data-i="${i}" aria-label="${h}:00, ${VISITS[i]} visitors"><em>${VISITS[i]}</em><s style="height:${VISITS[i] / 127 * 88}px"></s><span>${h}:00</span></button>`).join("");
+document.querySelectorAll(".hb").forEach(b => b.onclick = () => { after.hour = +b.dataset.i; renderAfter(); });
+function renderAfter() {
+  const k = VISITS[after.hour] / 127, S = after.src;
+  heatEls.forEach(d => {
+    const w = +d.dataset.w, r = 120 + 200 * w * k;
+    d.style.width = r + "px"; d.style.height = r * 0.55 + "px"; d.style.display = S.sensors ? "" : "none";
+    d.style.background = `radial-gradient(ellipse, rgba(255,160,110,${0.55 * w * k + 0.1}), rgba(127,240,200,${0.18 * w * k}) 45%, transparent 70%)`;
+  });
+  $("paths-after").style.display = S.sensors ? "" : "none";
+  afBox.querySelectorAll(".zlab, .turn").forEach(e => e.style.display = S.sensors ? "" : "none");
+  document.querySelectorAll(".hb").forEach(b => b.classList.toggle("on", +b.dataset.i === after.hour));
+  $("af-hours").style.opacity = S.door ? 1 : 0.3;
+  $("af-hour").textContent = `${HOURS[after.hour]}:00`;
+  $("af-hour-n").textContent = S.door ? `${VISITS[after.hour]} visitors this hour` : "Door counter is off";
+  const kp = $("af-kpis").children; kp[0].style.opacity = S.door ? 1 : 0.3; kp[2].style.opacity = S.sensors ? 1 : 0.3; kp[3].style.opacity = S.film ? 1 : 0.3;
+}
+
+/* ---------- switching ---------- */
+let mode = "walk";
+function setMode(m) {
+  mode = m; if (m !== "walk" && state.playing) setPlaying(false);
+  document.body.className = "mode-" + m;
+  document.querySelectorAll(".modes button").forEach(b => { const on = b.dataset.mode === m; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
+  document.title = `Plenum · ${{ plan: "Plan", walk: "Walk the visit", after: "After opening" }[m]}`;
+  if (m === "plan") renderPlan(); if (m === "after") renderAfter();
+}
+document.querySelectorAll(".modes button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+if (q.get("el")) plan.sel = q.get("el");
+if (q.get("hour")) after.hour = Math.max(0, HOURS.indexOf(+q.get("hour")));
+setMode(q.get("mode") || "walk");
+const fit = () => document.documentElement.style.setProperty("--k", Math.min(innerWidth / 1440, innerHeight / 900));
+addEventListener("resize", fit); fit();
+
+
+if (q.has("issue")) state.sel = +q.get("issue") - 1;
+renderIssue(); render();
+if (q.get("play") === "1") setPlaying(true);
+</script>
+</body>
+</html>

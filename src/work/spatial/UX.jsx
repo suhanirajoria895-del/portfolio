@@ -199,11 +199,11 @@ export function MetroFlows() {
    X-ray: the main screen with the reasoning behind each part.
    ───────────────────────────────────────────────────────────── */
 const XRAY = [
-  { x: 42, y: 40, t: "A real model, not a diagram", d: "Everyone recognises the space at once. Only spatial designers read floor plans fluently." },
-  { x: 54, y: 22, t: "Teammates in the room", d: "Live cursors and pinned threads show who is working on what, so two people don't fix the same clash." },
-  { x: 86, y: 30, t: "Issues with a reason", d: "Each clash names the two layers, one owner, a confidence range and a possible fix." },
-  { x: 12, y: 30, t: "Layers you switch on", d: "Sound, accessible route and crowd sit on top of the model only when you need them." },
-  { x: 55, y: 88, t: "One playhead for everything", d: "Zone, light, sound and content tracks move together, so a clash always has a time and a place." },
+  { x: 40, y: 42, t: "A real model, not a diagram", d: "Everyone recognises the space at once. Only spatial designers read floor plans fluently." },
+  { x: 62, y: 48, t: "Teammates in the room", d: "Live cursors show who is working on what, so two people don't fix the same clash." },
+  { x: 88, y: 45, t: "Issues with a reason", d: "Each clash names the two layers, one owner, a confidence range and a possible fix." },
+  { x: 10, y: 66, t: "Layers you switch on", d: "Sound, accessible route and crowd sit on top of the model only when you need them." },
+  { x: 60, y: 89, t: "One playhead for everything", d: "Zone, content, sound and light tracks move together, so a clash always has a time and a place." },
 ];
 
 export function XRay() {
