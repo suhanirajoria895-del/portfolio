@@ -81,6 +81,26 @@ export const work = [
     tools: "Figma, FigJam",
     film: { src: "/work/steadytrack/card.mp4", poster: "/work/steadytrack/card-poster.webp", ratio: "5 / 2", alt: "Short film of SteadyTrack: the app starts a session, the beat pulses on screen and on the glove, and the session ends with a summary for the physio." },
   },
+  {
+    title: "Walk the visit before the space is built",
+    name: "Plenum",
+    kicker: "Collaborative B2B SaaS",
+    story: [
+      "Stores, offices and clinics are designed by specialists who each work in their own tool. Problems between their work show up on site, in the last week.",
+      "Plenum puts everyone on one model of the space. A visitor walks through it, and each clash between layers appears at the second it happens, with one owner and a reason.",
+    ],
+    pull: "Find the clash before the opening week.",
+    label: "B2B SaaS · Spatial design",
+    question: "How might a team find where their work clashes before a space is built?",
+    year: "2026",
+    tags: ["B2B SaaS", "Collaboration", "AI predictions"],
+    body: "A shared workspace where a team plans a physical space, walks a visitor through it, and checks the real visit after opening.",
+    image: "/work/spatial/screen-visit.webp",
+    href: "/work/spatial/",
+    demo: "/work/spatial/live/",
+    tools: "Figma, Blender, React",
+    film: { src: "/work/spatial/card.mp4", poster: "/work/spatial/card-poster.webp", ratio: "5 / 2", alt: "Short film of the Plenum prototype: a visitor walks the store model, the film clash appears at 3:40 with its owner and reason, then the real visit after opening." },
+  },
 ];
 
 export const about = [

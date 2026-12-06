@@ -611,3 +611,12 @@ body { background: #1b1633; }
 .sx-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* The glass tone let the card underneath show through the facts; film cards get a solid dusk glass instead */
 .sx-page .sx-card--film.is-butter { background: linear-gradient(160deg, #3a3168 0%, #2b2450 100%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* ───────── Work as a 2 × 2 grid (replaces the sticky stack on the homepage) ───────── */
+.sx-stack.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1280px; margin-inline: auto; }
+.sx-stack.is-grid .sx-card { position: relative; top: auto; }
+.sx-stack.is-grid .sx-card--film { --cw: 100%; height: 100%; }
+.sx-stack.is-grid .sx-card-info { flex: 1; grid-template-columns: 1fr; gap: 16px; align-content: space-between; padding: 22px 12px 10px; }
+.sx-page .sx-stack.is-grid .sx-card--film h3 { font-size: clamp(36px, 3.4vw, 52px); }
+.sx-stack.is-grid .sx-card-side { padding-top: 0; }
+@media (max-width: 900px) { .sx-stack.is-grid { grid-template-columns: 1fr; } }

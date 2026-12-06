@@ -20,6 +20,7 @@ const STAGES = {
   cosell: { w: 1600, h: 800, out: [1600, 640], poster: 10.9 },
   paywise: { w: 1280, h: 800, out: [1280, 512], poster: 9.2 },
   steadytrack: { w: 1280, h: 800, out: [1280, 512], poster: 6.4 },
+  plenum: { w: 1600, h: 800, out: [1600, 640], poster: 9.0, dir: "spatial" },
 };
 
 /**
@@ -83,7 +84,7 @@ async function film(name, browser) {
   await page.evaluate(() => window.__ready);
   const ms = await page.evaluate(() => window.__duration);
 
-  const mp4 = path.join(OUT, name, "card.mp4");
+  const mp4 = path.join(OUT, st.dir || name, "card.mp4");
   const ff = spawn("ffmpeg", [
     "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
     "-vf", `crop=iw:iw*0.4,scale=${st.out[0]}:${st.out[1]}:flags=lanczos`, "-c:v", "libx264", "-preset", "slow", "-crf", process.env.CRF || "25",
@@ -103,7 +104,7 @@ async function film(name, browser) {
   await closed;
   await page.close();
 
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(st.poster), "-i", mp4, "-frames:v", "1", "-quality", "82", path.join(OUT, name, "card-poster.webp")]);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(st.poster), "-i", mp4, "-frames:v", "1", "-quality", "82", path.join(OUT, st.dir || name, "card-poster.webp")]);
   process.stdout.write(`\r${name}  done: ${mp4}\n`);
 }
 

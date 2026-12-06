@@ -609,16 +609,19 @@ function select(i, seek) {
 
 /* ---------- playback ---------- */
 let last = 0;
+// move the playhead; a clash shows up the second the visitor reaches it
+function moveTo(nt) {
+  const prev = state.t;
+  state.t = Math.min(T, Math.max(0, nt));
+  const hit = ISSUES.findIndex((is) => state.layers[is.layer] && prev < is.t && state.t >= is.t);
+  if (hit >= 0) { select(hit, false); if (!reduced) { pins[hit].classList.remove("hit"); void pins[hit].offsetWidth; pins[hit].classList.add("hit"); } }
+  render();
+}
 function tick(now) {
   if (!state.playing) return;
   const dt = last ? (now - last) / 1000 : 0; last = now;
-  const prev = state.t;
-  state.t = Math.min(T, state.t + dt * state.speed);
-  // a clash shows up the second the visitor reaches it
-  const hit = ISSUES.findIndex((is, i) => state.layers[is.layer] && prev < is.t && state.t >= is.t);
-  if (hit >= 0) { select(hit, false); if (!reduced) { pins[hit].classList.remove("hit"); void pins[hit].offsetWidth; pins[hit].classList.add("hit"); } }
-  if (state.t >= T) state.playing = false;
-  render();
+  moveTo(state.t + dt * state.speed);
+  if (state.t >= T) { state.playing = false; render(); }
   requestAnimationFrame(tick);
 }
 function setPlaying(on) {
@@ -827,6 +830,8 @@ if (q.get("hour")) after.hour = Math.max(0, HOURS.indexOf(+q.get("hour")));
 setMode(q.get("mode") || "walk");
 const fit = () => document.documentElement.style.setProperty("--k", Math.min(innerWidth / 1440, innerHeight / 900));
 addEventListener("resize", fit); fit();
+// for the homepage card film: lets a parent page drive the screen on its own clock
+window.plenum = { moveTo, seek: (t) => { state.t = t; render(); }, select: (i) => select(i, false), setMode };
 
 
 if (q.has("issue")) state.sel = +q.get("issue") - 1;

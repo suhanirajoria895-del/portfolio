@@ -51,8 +51,8 @@ function Count({ value, suffix = "" }) {
   return <span ref={ref}>{String(n).padStart(2, "0")}{suffix}</span>;
 }
 
-/* (02) — work: stacking cards. A short edited film of the project on top, the facts below. */
-const TONES = ["dark", "butter", "pine"];
+/* (02) — work: a 2 × 2 grid of cards. A short edited film of the project on top, the facts below. */
+const TONES = ["dark", "butter", "pine", "ink"];
 
 /** Loops continuously and muted. It only pauses while off screen (to save battery) and never autoplays for reduced motion. */
 function CardFilm({ p }) {
@@ -75,7 +75,7 @@ function CardFilm({ p }) {
 export function WorkCards() {
   return (
     <div className="sx-page hv-cards">
-      <div className="sx-stack">
+      <div className="sx-stack is-grid">
         {work.map((p, i) => <WorkCard key={p.name} p={p} i={i} />)}
       </div>
     </div>
@@ -85,7 +85,7 @@ export function WorkCards() {
 /** One case-study card: the film on top, the facts below. Used by both homepages. */
 function WorkCard({ p, i }) {
   return (
-    <article className={`sx-card sx-card--film is-${TONES[i % 3]}`} style={{ "--i": i }}>
+    <article className={`sx-card sx-card--film is-${TONES[i % TONES.length]}`} style={{ "--i": i }}>
       <CardFilm p={p} />
       <div className="sx-card-info">
         <div className="sx-card-main">
@@ -127,7 +127,7 @@ function Work() {
           <h2 className="sx-title">Case <em>studies.</em></h2>
         </div>
       </header>
-      <div className="sx-stack">
+      <div className="sx-stack is-grid">
         {work.map((p, i) => <WorkCard key={p.name} p={p} i={i} />)}
       </div>
     </section>
